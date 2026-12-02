@@ -1,0 +1,228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\Var}{\operatorname{Var}}
+\raggedbottom
+\title{Adaptive threshold inspection at crack initiation\\in a planar random fuse network}
+\author{Research draft for specialist review}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the voltage-driven square fuse cylinder we determine how many individual strengths must be measured to predict whether the first straight crack of length $r$ forms below its median voltage. The optimal adaptive and nonadaptive budgets for 90\% accuracy are asymptotic to $\log_2(5/3)L^2/r$ and $\log_2(5/3)L^2$, respectively, uniformly in the sense of sequences satisfying $r^2\log(r+1)=o(\log L)$. A coupling of electrical damage to local tests on the original strengths gives both frontiers. For the first connected crack of any fixed size, allowing turns and branches, sparse inspection also has vanishing advantage. We test how these initiation events relate to global electrical failure, distinguishing genuine advance information from growth during the terminal avalanche.
+\end{abstract}
+\section{Model and result}
+On an aligned square cylinder of width $L$ and height $L$, let the $2L^2-L$ unit-conductance fuses have independent uniform $[0,1]$ strengths. At each step burn the edge minimizing its strength divided by its absolute unit-voltage current. Applied voltage is the running maximum of these requirements. Write $T_r$ for the first applied voltage at which $r$ consecutive vertical fuses in any single row have all burned, assigning infinity if this never occurs. An inspector can adaptively measure original thresholds and has unlimited computation.
+
+
+The two boundary rows are wired to constant voltages zero and one when computing unit currents; the other direction is periodic. Horizontal bonds lie only in interior rows. The evolution ends at the first disconnection between the bars. Write $V_L$ for the largest voltage required along this trajectory. Continuity of the thresholds excludes positive-score ties almost surely. A budget is a deterministic cap on the number of distinct original strengths measured on one specimen. No physical response is supplied to the inspector. Probability includes any independent random seed.
+\subsection*{Inspection frontier}
+Put $n=L^2$ and take integer $r=r(L)\ge2$ with
+\[
+                         r^2\log(r+1)=o(\log L).
+\]
+This includes every fixed $r$. At worst-case budget $\lfloor\alpha n/r\rfloor$ for fixed $0\le\alpha\le1$, the optimal accuracy for predicting whether $T_r$ is below its population median tends to
+\[
+                   A(\alpha)=\tfrac32-2^{-\alpha}.
+\]
+Consequently
+\[
+            m^{(r)}_{90}(L)=(\log_2(5/3)+o(1))\,L^2/r.
+\]
+The coefficient is $0.7369656\ldots$. It is measured against $L^2/r$; there are $2L^2-L$ fuses in total. For each fixed length the share stays positive. For $r=\max(2,\lfloor(\log L)^{1/3}\rfloor)$, the required budget is asymptotic to $0.73697L^2/(\log L)^{1/3}$. This gives a vanishing measurement share for a growing straight-crack target in the actual electrical model.
+
+\subsection*{How an inspector attains it}
+Inspect roughly every $r$th vertical fuse in a chosen fraction of the rows. Every possible $r$-window in those rows crosses a measured site. A sufficiently strong site rules out all windows crossing it under the local tests below. Around the few weak hits, measure their neighbors and evaluate the local tests exactly. Exploring these hits costs $o(n/r)$ readings in probability, and a deterministic cap enforces the worst-case budget. Missing the first crack is then governed by the chance that all successful windows lie outside the selected rows. The lower bound shows arbitrary adaptive choices cannot asymptotically improve this tradeoff.
+
+
+At the same accuracy a design choosing all locations in advance costs $(\log_2(5/3)+o(1))L^2$. Thus adaptation saves a factor asymptotic to $r$. The condition on $r$ is sufficient; its optimal range is open.
+
+Continuous-strength fuse networks and breakdown voltages have a substantial physics literature \cite{kahng}. Crack-cluster distributions and their relationship to peak-load strength have also been studied numerically \cite{nukala}. Average-case inspection of random text for patterns is a classical decision problem \cite{yao}. Hellerstein et al. prove unbounded gaps between the optimal expected costs of adaptive and preordered Boolean evaluations \cite{sbfe}. The question here combines adaptive threshold queries, a median-event loss and interacting electrical dynamics. The physical reduction couples the median bit to local tests on exactly the same input. A match in their marginal distributions would give no such query comparison.
+\section{Electrical estimates on the cylinder}
+Let $B$ be the incidence matrix restricted to interior vertex rows. Put $A=BB^T$, $P=B^TA^{-1}B$. Both bars are at zero for variations of the potential. The physical unit-voltage solution has pristine currents $i^0$ of magnitude $1/L$ on vertical edges, zero on horizontals, and conductance one.
+
+\subsection*{Sharp decay on the finite cylinder}
+With $d(e,f)$ the maximum separation of the bond midpoints in the two coordinates, using horizontal periodic distance,
+\[
+                        |P_{ef}|\le C(1+d(e,f))^{-2}.
+\]
+Here are details avoiding a logarithmic loss. On the doubled $L\times 2L$ torus the multiplier for two oriented coordinate differences is $(e^{i\theta_a}-1)(e^{-i\theta_b}-1)/(4\sum_j\sin^2(\theta_j/2))$, up to coordinate shifts. Define its value at zero as zero. Away from zero, derivatives of order $j\le3$ are bounded by $C_j|\theta|^{-j}$ with centered frequencies near zero. Decompose into smooth dyadic frequency shells of radii $h$ ranging from order $L^{-1}$ to order one: use differences of a smooth cutoff equal to one near zero at successive radii, one residual outer periodic cutoff and the innermost disk. Each localized multiplier has absolute sum $O((Lh)^2)$. Its third grid difference in either coordinate has absolute sum $O((Lh)^{-1})$, by the derivative bound and $O((Lh)^2)$ support including shifted points. On the innermost disk this follows directly from boundedness and finite support size. Divide by $2L^2$ in Fourier inversion. At separation $s\ge1$ sum by parts three times in a coordinate of largest separation, gaining at most $C(L/s)^3$. Each piece is bounded by $C\min(h^2,1/(h s^3))$. Summing the geometric series below and above $h=1/s$ gives $C/s^2$. At bounded distance use the projection bound. Odd reflection of the source dipole cancels the boundary sources at the bars and gives the cylinder Green function. For two midpoints in the original strip, reflection never decreases their vertical distance modulo $2L$. Converting anchors to midpoints changes distances by at most a constant.
+
+\subsection*{A linear detour from planar duality}
+Take $s<L$ deleted edges $F$ for which every interior vertex still reaches a bar. Before identifying the two bars, the surviving graph is connected: one of the $L$ disjoint vertical chains remains intact. The graph drawn on the sphere with a pole at each bar has faces of length three or four ($L\ge3$). The dual edges crossing the deleted edges form a forest, since a simple dual cycle would separate primal vertices and sever all connections between its sides. Fix one of its components, containing $r$ edges. The boundaries of its $r+1$ incident faces have at most $4(r+1)$ edges in total. At a leaf face, only its one corresponding edge remains deleted in the current forest. The other sides connect its endpoints. Restore this edge for the purpose of connectivity and strip the leaf; continue to the end. Every restored edge therefore connects vertices already connected by originally surviving edges inside the same union of face boundaries. Erasing loops gives detours of length at most $4(r+1)$ for every deleted edge. Wiring the bars together preserves the bound.
+
+
+\subsection*{Response to deletion}
+Write $A_F=A-B_FB_F^T$, the grounded Laplacian with just $F$ deleted. For a unit source and sink at the endpoints of one missing edge $f$, every live edge in the wired graph carries absolute current at most one. Indeed, cut at a potential strictly between its endpoint values. All crossing currents have the same direction, and their sum is at most the unit injected current. Along the detour just constructed this bounds the voltage drop across any missing edge by $4(s+1)$. Consequently, the Woodbury identities give
+\[
+ \|(I-P_{FF})^{-1}\|_\infty\le C s^2,\qquad
+ \big|[P_{eF}(I-P_{FF})^{-1}]_f\big|\le1\quad (e\notin F).
+\]
+Here $\|\cdot\|_\infty$ is the absolute row-sum norm. The first matrix is $I+B_F^TA_F^{-1}B_F$. Each entry of its second term is a unit-dipole voltage across a missing edge. The second expression is $b_e^TA_F^{-1}b_f$, the current on a surviving edge. This distinction saves a power of group size when testing whether another edge can burn.
+
+
+For use below, if $S$ is any grounded deletion set, the missing-edge drops solve $z=i^0_S+P_{SS}z$, and $i_e=i_e^0+P_{eS}z$ on surviving edges. Indeed the difference of the damaged and pristine potentials solves a pristine grounded system with dipole sources $B_S z$. The conductance loss equals $(i^0_S)^T z$ by reciprocity, or by evaluating the change in minimum Dirichlet energy at the damaged solution. A deletion that isolates a component from both bars would be its last live connection and would carry zero current by Kirchhoff's law. All physical positive-current deletions preserve grounding.
+\subsection*{Sign on a row}
+Separate the grounded pristine Laplacian into its vertical Dirichlet and horizontal cycle parts. For vertical bonds in one row $h$, the matrix on their column indices is
+\[
+ \sum_{m=1}^{L-1}(\phi_m(h+1)-\phi_m(h))^2\,(H+\lambda_m I)^{-1}
+\]
+with $H$ the cycle Laplacian and $(\lambda_m,\phi_m)$ orthonormal vertical eigenpairs, extended by zero at the bars. Each resolvent is entrywise nonnegative by the discrete maximum principle. Hence $P$ restricted to one vertical-bond row is entrywise nonnegative. For any proper grounded window subset $F$ there, $(I-P_{FF})^{-1}=\sum_{j\ge0}P_{FF}^j$ is nonnegative: $P$ is a projection and grounding puts the compressed eigenvalues strictly below one.
+
+For a window fed by a unit background in units of $1/L$, put
+\[
+ c_e(F)=1+P_{eF}(I-P_{FF})^{-1}{\bf1}.
+\]
+These live currents are positive and nondecreasing as $F$ grows, by termwise comparison of the nonnegative series. At cutoff $p=v/L$, repeatedly deleting sites with $t_e\le p c_e(F)$ defines an order-independent closure: every legal deletion sequence is contained in the exhaustive closure. Scaling every background entry to lie between $1-\eta$ and $1+\eta$ puts all the live currents between $(1-\eta)c_e(F)$ and $(1+\eta)c_e(F)$, by the same positivity. External backgrounds can change from step to step inside these bounds.
+
+\section{Reducing the physical event to independent local tests}
+Let $P=B^T(BB^T)^{-1}B$ be the pristine transfer matrix, with interior incidence $B$. Orient verticals so their pristine drop is $1/L$. For a row window $w$ and deleted subset $F\subset w$ let
+\[
+ c_e(F)=1+P_{eF}(I-P_{FF})^{-1}{\bf1}.
+\]
+An isolated window succeeds at normalized field $p$ when repeatedly burning eligible sites $t_e\le p c_e(F)$ empties it. Entries of $P$ within one vertical row are nonnegative, as is the compressed inverse by its Neumann series. These positive currents increase under further row deletions; closure is order-independent. A normalized background anywhere in $[1-\eta,1+\eta]$ at each window site sandwiches its currents between $(1\pm\eta)c_e(F)$. 
+
+Write $K_h$ for the $r$-dimensional volume of strengths yielding isolated success at field one in row $h$ without truncating strengths at one. Each surviving current factor lies between $1$ and $C r^3$: the local inverse bound is $C r^2$ and $|P_{ef}|\le1$. In particular $1\le K_h\le(Cr^3)^r$. Put $K_*=K_{\lfloor L/2\rfloor}$ and define $p=(\lambda/(nK_*))^{1/r}$ for $\lambda$ in a fixed compact subinterval of $(0,\infty)$. At these fields all thresholds in an isolated success are $\le C r^3p=o(1)$, so its probability is exactly $p^rK_h$.
+
+\subsection*{Weak sites and their exterior}
+Let $q=\log L$, $u=A r^3p$, $R=\lceil\exp(q/(4r))\rceil$, $k=\lceil10r\rceil$. Choose the absolute constant $A$ sufficiently large. Group the sites of strength $\le u$ by adjacency within midpoint distance $4R$. With probability tending to one all groups have at most $k$ sites: the rooted connected-set bound is $O(nu)(C R^2u)^{k-1}=o(1)$, since $\log(R^2u)\le-3q/(2r)+O(\log(r+1))$. Also the number of weak sites is $O(nu)$ with high probability (here $nu\to\infty$). Uniformly over all sites the far absolute transfer sum from weak sites at distance $>R$ is $F_*\le C(uq+q/R^2)$. This uses $|P_{ef}|\le C/(1+d)^2$ and binomial bounds of $C(ud^2+q)$ weak sites in each dyadic annulus, union-bounded over all centers and annuli.
+
+For grounded subsets of the weak sites the block-diagonal inverse norm is at most $Ck^2$, by the planar detour estimate. Since $k^2F_*=o(1)$, block inversion bounds missing drops by $2Ck^2/L$. Every live site sees at most $k$ near deletions, so its absolute unit-voltage current is at most $C'(1+k^3)/L$. Taking $A$ larger than this coefficient relative to $r^3$ keeps all physical burns weak through voltage $Lp$ by induction. Nonzero-current removal preserves grounding, and the total conductance loss is at most $O(uk^2)=o(1)$. The mesh still conducts.
+
+The expected number of all-weak candidate windows with an extra weak neighbor within $4R$ of the window is $O(nu^r(r+R)^2u)=o(1)$. Indeed $nu^r\le (Cr^3)^r O(1)$ and $q/r\gg r\log(r+1)$. With high probability every candidate is isolated from external deletions by distance $>R$. External normalized drops at its live or missing sites change the background by at most $\eta=2Ck^2 F_*$, where $r\eta=o(1)$. Following the true burns gives the upper isolated closure, and testing the final stable state against the lower closure gives the reverse inclusion, by same-row positivity. These comparisons use fields $p(1\pm\eta)$; every success at either field is an all-weak candidate.
+
+
+\section{A uniform estimate for arbitrary families of windows}
+For all rows at distance at least $\sqrt L$ from both bars, $K_h/K_*=1+o(1)$ uniformly. Indeed the direct part of the doubled-torus dipole kernel is the same on every row by translation. The odd-reflected dipoles contribute $O(1/L)$ per entry by the sharp torus decay estimate. Hence the row matrices differ entrywise by at most $C/L$. For each $F$ their inverses have row norms at most $C r^2$. The resolvent identity bounds the inverse difference by $\|D_h^{-1}-D_*^{-1}\|_\infty\le C r^5/L$, where $D=I-P_{FF}$. The resulting live current factors differ by at most $C r^6/L$. All are at least one. Sandwiching the isolated closures at these relative tolerances bounds the volume ratio by $(1\pm C r^6/L)^r=1+o(1)$. Boundary rows contribute total expected count at most $O(L^{-1/2})(Cr^3)^r=o(1)$.
+
+For \emph{every} deterministic set $U$ of starting positions, write $N_U$ for its number of isolated successes and $\mu_U=\E N_U$. Then, uniformly,
+\[
+ \mu_U=\lambda |U|/n+o(1),\qquad
+ \Prob(N_U=0)=e^{-\mu_U}+o(1).
+\]
+For the second claim use factorial moments of any fixed order $d$. Disjoint windows are independent. A tuple of distinct windows in $g$ overlap groups has at most $C_d n^g(C_dr)^{d-g}$ possible placements: connect each group by an overlap tree. If any group contains two distinct starts, the union of required sites has size at least $rg+1$. The overlapping contribution is therefore bounded by $C_d n^g(C_dr)^{d-g}u^{rg+1}=o(1)$, since $g,d$ are fixed and $q/r\gg r\log(r+1)$. Removing overlapping or repeated choices from the product of single-window probabilities also costs $o(1)$, for instance by using the maximal individual probability $u^r\le n^{-1}(Cr^3)^r$ and counting at most $C_d r n^{d-1}$ such tuples. These estimates are independent of $U$. Thus the factorial moments are $\mu_U^d+o(1)$. The finite Bonferroni bounds for a void, with successively larger fixed truncation orders, give the displayed uniform estimate because $\mu_U$ is bounded.
+
+\subsection*{Using the actual population median}
+For the full family, expected counts at the two comparison fields differ by $o(1)$ because $r\eta=o(1)$. The closures are nested, so their ORs differ with probability $o(1)$. The actual event of first-crack formation by $Lp$ is therefore coupled on the same thresholds to the isolated-window OR with error $o(1)$. Its probability is $1-e^{-\lambda}+o(1)$ uniformly for the stated $\lambda$. Equivalently $n K_* (T_r/L)^r$ converges to a mean-one exponential law. The finite part of $T_r$ has no atoms, being drawn from the finite set of state-dependent deterministic multiples of individual continuous thresholds for each $L$. The median is finite for large $L$. Bracket it using fixed $\lambda$ just above and below $\log 2$ to get $nK_*(\operatorname{median}(T_r)/L)^r\to\log 2$. The coupling and uniform void law now hold at the true median with $\lambda=\log 2+o(1)$.
+
+
+\section{The lower bound and the matching algorithm}
+Let $G$ be the success bit for the isolated-window OR at the true median cutoff, so $\Prob(G=0)=1/2+o(1)$. Let $T$ contain an inspector's random seed and its transcript, with at most $\lfloor\alpha n/r\rfloor$ reads. Each measured edge touches at most $r$ windows. Thus the family $U$ of windows touching no measurement has size at least $(1-\alpha)n$. Given $T$, all unread thresholds are still independent uniforms. The probability of no success in $U$ is given by the uniform void bound above, applied to this now fixed family. Consequently
+\[
+  z_T=\Prob(G=0\mid T)\le Q+o(1),\qquad Q=2^{-(1-\alpha)}.
+\]
+The error bound is uniform over transcripts, including extreme observations. For $0\le z\le Q'$ with $1/2\le Q'\le1$, the convex function $\max(z,1-z)$ lies below the chord $1-z(1-Q')/Q'$. Apply this with $Q'=\min(1,Q+o(1))$ chosen as a deterministic upper bound. Since $\E z_T=1/2+o(1)$, the best possible accuracy is at most $3/2-2^{-\alpha}+o(1)$. The unconditional coupling transfers this conclusion to the actual physical label.
+
+\subsection*{A sparse survey at the optimal spacing}
+Fix $0<\beta<\alpha\le1$. Select $\lfloor\beta L\rfloor$ rows and read vertical fuses at columns $0,r,2r,\ldots<L$ in each. The periodic gap never exceeds $r$, and the cost is $\beta n/r+o(n/r)$. At each measured strength $\le u$, read up to $2r-2$ neighboring strengths in that row. This evaluates every possible successful isolated window in the selected rows: any success touches a measured site, and every strength in a successful window is at most $u$. The expected extra cost is $O(nu)=o(n/r)$. Cap the total at $\lfloor\alpha n/r\rfloor$; by Markov's inequality the cap interferes with probability $o(1)$. Report success if any evaluated window succeeds. The only error relative to $G$ occurs if the chosen rows have no success and the full mesh does. Its probability tends to $2^{-\beta}-1/2$. The physical success probability differs by $o(1)$. Letting $\beta$ increase to $\alpha$ yields the stated frontier, including $\alpha=1$ by taking limits from below. At zero budget random guessing attains $1/2$. Inverting the strictly increasing continuous frontier gives the 90\% constant.
+
+\subsection*{A possible bridge to the global failure label}
+Let $Y$ be the global failure median bit and $C_r$ the first-crack median bit. If a sequence of meshes has agreement $a_L=\Prob(Y=C_r)$, any 90\%-accurate global classifier agrees with $C_r$ with probability at least $a_L-0.10$. The same statement holds with $C_r$ complemented. Thus for a fixed $r$, a limiting agreement greater than $0.60$ in either orientation forces a positive-area read requirement along that sequence. If $a_L\to a>0.60$, the corresponding lower bound is $\liminf r m_{90}(L)/n\ge-\log_2(1.6-a)$. This is a sufficient transfer criterion; small agreement with each separate median bit leaves many other predictive mechanisms possible.
+
+\section{The exact benefit of choosing the next measurement}
+Suppose all queried sites are chosen before any strengths are seen. Randomized placement independent of strengths is allowed. In the same range $r^2\log(r+1)=o(\log L)$, at budget $\lfloor x n\rfloor$ for $0\le x\le1$ the optimal nonadaptive accuracy tends to
+\[
+             \tfrac32-2^{-x},\qquad
+             m_{90,\mathrm{fixed}}^{(r)}(L)=(\log_2(5/3)+o(1))\,n .
+\]
+Thus the ratio of the nonadaptive and adaptive 90\% budgets is $(1+o(1))r$. For increasing $r$ the two optimal budgets differ by a diverging factor.
+
+\subsection*{Why partially observed windows do not improve the optimum}
+Condition on the chosen locations, yielding a deterministic set $S$. Split the starting positions into windows $F$ with every threshold measured, and all other windows $U$. Write $z_U=\Prob(N_U=0\mid X_S)$ for isolated tests at the median. Uniformly over $S$,
+\[
+              \E[(z_U-e^{-\mu_U})^2]=o(1).
+\]
+Its first moment follows from the uniform void estimate. For its second moment, draw two independent completions conditional on the same $X_S$. Consider the union of the two copies of all tests in $U$. The expected count is $2\mu_U$. The same factorial-moment proof for one copy works with labeled windows, one family per copy. Disjoint physical windows use independent variables. A group of two or more distinct labeled overlapping tests needs at least $r+1$ distinct weak variables. For different starts their physical union has at least $r+1$ sites; for the same start in different replicas the window belongs to $U$, hence at least one site is drawn twice independently. Counting overlap groups costs only an extra $2^d$ at any fixed factorial order $d$. The joint void, equal to $\E z_U^2$, is $e^{-2\mu_U}+o(1)$ uniformly. This proves the bound.
+
+The full conditional probability of no success is zero if a fully observed window succeeds and equals $z_U$ otherwise. Since $\mu_U\le\log 2+o(1)$, the constant $e^{-\mu_U}$ is at least $1/2-o(1)$. The expected advantage of Bayes prediction over simply reporting whether a fully observed window succeeded is consequently $o(1)$: on the only branch where decisions can differ it is at most $\E(1-2 z_U)_+$. The simple rule's error is the void probability for $F$ minus the void probability for all windows, namely $e^{-\mu_F}-1/2+o(1)$.
+
+At most $|S|$ windows can be fully observed, since each requires its own starting site. Thus $\mu_F\le x\log 2+o(1)$, yielding the stated optimal upper accuracy, also upon averaging independent location randomness. Reading the complete vertical strengths of $\lfloor xL\rfloor$ rows and evaluating their tests attains equality. The same-realization coupling transfers the result to the genuine physical label.
+
+\subsection*{Interpretation}
+An initial periodic survey touches many potential cracks with few readings. Nonadaptive placement would spend the follow-up cost around every sampled site. The adaptive rule pays only at unusually weak thresholds. The factor-$r$ difference quantifies the benefit of this choice.
+
+\section{The first connected crack of any fixed size}
+Use the planar dual of the cylinder with the two buses contracted to separate poles. Give two burned bonds adjacency when their dual edges have a common face-center vertex. Define $S_r$ as the first applied voltage at which a component of this dual damage contains at least $r$ edges. The size counts edges, with no restriction on their orientation. At disconnection a minimal cut contains a winding dual circuit. Its horizontal displacement in a lift is at least $L$, so $S_r\le V_L$ for $r\le L$. In particular the finite-sample median exists. The finite set of possible burn states shows that these times have no finite atoms.
+
+\paragraph{Proposition (connected initiation).} For every fixed integer $r\ge2$ the population median of $S_r$ is $\Theta_r(L^{1-2/r})$. An adaptive inspector reading $o(L^2)$ original strengths predicts its median bit with accuracy at most $1/2+o(1)$; the 90\% budget is $\Theta_r(L^2)$. Moreover $S_r/V_L\to0$ in probability.
+
+\paragraph{Proof.} Write $p=sL^{-2/r}$ with $s$ in a compact subinterval of $(0,\infty)$. A component has size at least $r$ exactly when it contains some connected set of $r$ edges. Each edge lies in at most $D_r$ such sets, and there are at most $D_r(2L^2-L)$ candidates. This follows by enumerating depth-first walks of bounded length on the bounded-degree dual line graph. Set $u=A_rp$, $R=\lceil L^{1/(4r)}\rceil$. The weak-group argument above applies to all edges in either orientation, with the group cap $k=10r$. Its constants can be chosen independently of $s$: $s$ only multiplies the probabilities in the sparse-event bounds. With probability $1-o(1)$ every physical deletion through $Lp$ is weak and the mesh still conducts. An all-weak candidate within $\sqrt L$ of a bus has expected count $O_r(L^{3/2}u^r)=o(1)$. The expected number of all-weak candidates with an extra weak edge at distance at most $4R$ is $O_r(L^2u^r (R+r)^2u)=o(1)$.
+
+For each remaining candidate $W$, define its local test on the original strengths of $W$ alone. Reject if any exceeds $u$. Otherwise hold all exterior bonds intact and simulate deletions confined to $W$ through voltage $Lp$, maintaining the same minimum-required-voltage rule. The test succeeds if all of $W$ burns. A uniform bound for live currents of any grounded subset of $W$ follows from the local inverse bound, so $A_r$ can include every success of the confined dynamics. Write $G_p$ for the OR of these tests over all candidate shapes (including the negligible boundary candidates).
+
+We claim that $G_p$ agrees with $\{S_r\le Lp\}$ with probability $1-o(1)$. The point requiring care is that currents at a bent crack can change sign. For an isolated all-weak $W$, normalize currents by multiplying by $L$. For each grounded deletion subset $F\subseteq W$, the normalized external background at $W$ differs from its pristine value by at most $2C k^2 F_*=o(1)$ along the physical path. In the block equations this is the direct sum of sources on deleted edges outside $W$, all farther than $R$, with missing drops bounded by $2Ck^2/L$. Solving on $F$ multiplies the error by at most $1+C_r$. Consequently the normalized live currents on $W$ with the same $F$ are uniformly within $o(1)$ of their confined values at every step, including steps at which only the exterior burns.
+
+There are finitely many shapes up to translation, and finitely many subsets per shape at fixed $r$. For bulk translates the confined normalized currents converge uniformly for each grounded $F$ to finite constants $a_e(F)$. The direct torus kernel at each fixed offset is a Riemann sum of a bounded multiplier continuous except at zero. The reflected kernel is $O(L^{-1})$; resolvent continuity follows from the local inverse bound. Grounding of a fixed bulk shape's subsets is eventually translation-independent, since a possible isolated island lies inside the bounded shape. Use variables $x_e=t_e/p\in[0,A_r]$. For $x$ off a set of Lebesgue measure zero, every $x_e$ is positive, $x_e\ne|a_e(F)|$, and no two positive limiting scores $|a_e(F)|/x_e$ coincide. These exclusions are a finite union of hyperplanes. Zero limiting scores cannot approach the eligibility threshold one at fixed such $x$. The eligible winner and the decision to stop are therefore unchanged under all sufficiently small current perturbations, simultaneously at every relevant $F$. In the physical trajectory, intervening exterior burns can postpone an eligible local winner, but cannot change it while the same local set is deleted. The process through the cutoff cannot finish with this winner still eligible. If no local edge qualifies, exterior burns alone cannot change that conclusion. Induction gives the same local success in both replays.
+
+The volume of the exceptional near-tie and near-cutoff regions tends to zero by dominated convergence, uniformly over bulk translates by the uniform kernel convergence. At each candidate the strengths have density $p^r$ in the $x$ coordinates. A union bound costs $O_r(L^2p^r)o(1)=o(1)$ even without conditioning those coordinates on the sparse good event. This proves the coupling.
+
+For small fixed $s$ the all-weak union bound gives $\Prob(S_r\le Lp)\le O_r(s^r)+o(1)$. For large fixed $s$, the probability of a straight success is arbitrarily close to one by the straight-window void estimate and $K_*\ge1$. This brackets the connected median with positive finite constants. All estimates above apply at that deterministic median. Each local test succeeds with probability at most $u^r=O_r(L^{-2})$. Resampling one specified threshold can flip the OR only if one of its at most $D_r$ incident tests succeeds in one of the two copies, hence with probability $O_r(L^{-2})$.
+
+To allow adaptive queries, run the inspector on the original specimen, replacing the just-read coordinate in a hybrid copy by a fresh independent uniform. Repeats can be simulated for free. Before each read, conditional on the past transcript and routing seed, the hybrid has the product law: queried entries are fresh copies and unread originals retain their independent law. The next coordinate is already determined. At the end the hybrid is independent of the whole transcript, with a median-bit success probability $1/2+o(1)$ for either guess by the coupling. A union bound gives accuracy at most $1/2+o(1)+O_r(m/L^2)$ with $m$ queries. Full inspection gives the other bound.
+
+Finally, $S_r/L^{1-2/r}$ is tight by the straight-window upper tail, while the sparse-group estimate gives $\Prob(V_L>sL^{1-2/r})\to1$ for every fixed $s$. Division yields the asserted convergence. This separation concerns voltages; it leaves open a statistical association between their median bits.\hfill$\square$
+
+\section{A necessary qualification for propagation arguments}
+A long straight crack can have two completely shielded live tips even in a mesh of conductance $1-o(1)$. In an interior row remove $r$ consecutive vertical bonds. Leave intact the two neighboring vertical bonds that continue the row at its left and right ends. At the lower vertex of each of these two tip bonds remove the other three incident bonds. Each lower vertex now has degree one. Kirchhoff's law gives exactly zero current through both tip bonds for any applied voltage. There are at most $r+6$ removals. At least $L-r-2$ disjoint pristine vertical chains survive, so conductance is at least $(L-r-2)/L$. Taking $1\ll r\ll L$ gives vanishing damage density and conductance tending to one.
+
+\paragraph{Such a shielded state is reachable.}
+Take an odd height and width $L$, the central vertical-bond row with lower endpoint row $h=(L-1)/2$, and $1\ll r\ll L$. Denote the removed set just constructed by $D$. Choose a slit bond $f$ near its middle. The graph with $D$ deleted is grounded: every vertex has a route into the intact upper or lower bulk, including the two dangling vertices via their live tip bonds. We first establish a useful ordering lemma. Suppose that, in the state with only $f$ deleted, every bond of $D\setminus\{f\}$ has nonzero voltage drop, and that $f$ has nonzero pristine current. Starting from the state with all of $D$ absent, restore missing bonds other than $f$ one at a time. Whenever some remain, at least one must have nonzero drop. Otherwise restoring all of them leaves the potential unchanged by uniqueness, contradicting the single-deletion hypothesis. On adding a unit resistor across a nonzero drop, its new current is nonzero: a zero new drop would also solve the old grounded equations and violate uniqueness. Finish by restoring $f$. Reversing the order gives a sequence removing one currently nonzero-current edge at every step.
+
+It remains to verify the single-deletion hypothesis. Bonds on the slit row have strictly positive normalized drops by same-row positivity. For the two missing verticals just below the tips, the correction to their pristine normalized drops is $O(r^{-2})$ by dipole decay and the bounded singleton inverse. For the four missing horizontals, consider the potential change at vertices in row $h$ after removing $f$. Up to a single nonzero factor and a translation, its values at columns $j$ are
+\[
+ \sum_m \phi_m(h)\big(\phi_m(h)-\phi_m(h+1)\big)
+                [(H+\lambda_m I)^{-1}]_{j0}.
+\]
+By reflection of the Dirichlet sine eigenvectors, $\phi_m(h+1)=(-1)^{m+1}\phi_m(h)$. Every coefficient is nonnegative and some are positive. For $\lambda>0$, the cycle resolvent at cyclic distance $d$ is a positive constant times $\rho^d+\rho^{L-d}$ for the root $0<\rho<1$ of $\rho+\rho^{-1}=2+\lambda$. This is obtained by solving the second-order difference equation off the source and periodicizing its decaying solution. It strictly decreases as $d$ goes from zero to $\lfloor L/2\rfloor$. At each designated horizontal bond the two endpoint distances differ because the tips are well away from the antipodal bond. Thus the four horizontal drops are nonzero. The ordering lemma applies.
+
+Finally, prescribe a small cutoff $0<v<1/2$, put all strengths outside $D$ above $1/2$, and choose the thresholds of the intended winners in reverse order. At step $j$, all later thresholds are already positive. Choose the current winner's threshold positive and so small that its required voltage is below both $v$ and every later competitor's required voltage in that state. A zero-current competitor has infinite requirement. Outside edges require more than $1/2$ because every unit-voltage drop is at most one. Strict inequalities give an open box of strengths and hence positive probability under the product uniform law at each such finite $L,r$. The process reaches precisely the shielded configuration by $v$. The archive includes a width-25, length-9 example. Direct grounded solves give conductance $0.815988$ and zero drop at both tips, and the full simulator reproduces all 15 designated deletions in order. The argument gives no lower bound uniform in $L$ on its probability. It leaves open turning, coalescence, and growth elsewhere. Any propagation proof based on low density and crack length alone needs extra information about the likelihood or persistence of tip shielding along actual histories.
+\section{Do connected cracks predict global failure?}
+We simulated 3,910 independent trajectories on widths 16, 32, 48 and 64 in an exploratory study. At each width we reserved half for evaluation. Individual timing classifiers compare $S_r$ to its own training median and $V_L$ to a median estimated from a separate calibration sample. All strengths were sampled independently. The sizes examined were $4,6,8,12,16,L$, with the redundant target at $L=16$ counted once. A disjoint-set structure increments the count for every burned dual bond, including one that closes a cycle. The applied voltage is the running maximum of the required voltages, so burns within the final avalanche have exactly the same applied voltage. The conductance loss per deletion equals the squared live unit-current drop divided by its Sherman--Morrison denominator. The total losses summed to one within $10^{-6}$ on each specimen. Six complete width-16 paths were also checked against independently recomputed grounded solves and graph components.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+ & Held-out & \multicolumn{2}{c}{Fixed size $r=16$} & \multicolumn{2}{c}{Size $r=L$}\\
+$L$ & specimens & Agreement & $S_{16}=V_L$ & Agreement & $S_L=V_L$\\ \midrule
+16 & 800 & 72.5\% & 40.8\% & 72.5\% & 40.8\%\\
+32 & 650 & 72.6\% & 32.0\% & 88.5\% & 71.2\%\\
+48 & 325 & 71.7\% & 25.5\% & 91.7\% & 86.2\%\\
+64 & 180 & 59.4\% & 20.0\% & 96.1\% & 93.3\%\\
+\bottomrule\end{tabular}
+\end{center}
+At width 64 only 12 of the 180 held-out specimens attained size 64 strictly before the failure voltage. Among those 12 the two median labels agreed in seven. This conditional fraction describes a small selected group. Agreement at size 16 on the nonterminal cases was 72.6\%, 76.0\%, 73.6\% and 61.1\% in order of width. An observer of $S_r$ has access to a physical trajectory. Its measurement cost is precisely what one must prove to transfer any positive algorithmic conclusion to a threshold-only inspector.
+
+For the 23 exploratory timing comparisons we used binomial order statistics for 27 medians (including four global medians), then minimized and maximized validation agreement over each calibration rectangle. The total error allocation was .025 for simultaneous median coverage and .025 for two-sided exact binomial intervals across 23 agreements. At $r=16$ the resulting familywise 95\% intervals are [65.5,80.2], [64.5,80.8], [59.4,82.2] and [42.1,76.6] percent. The mathematical transfer criterion asks for an asymptotic lower bound above 60\%; finite-width intervals address different parameters.
+
+\paragraph{Independent confirmation at width 64.}
+We fixed $r=16$ after the exploratory study and generated 1,200 fresh specimens. Using the first 600 to estimate both medians, the two labels agreed on 410 of 600 held-out specimens (68.3\%); 106 of those specimens reached size 16 only at failure. We subsequently checked the same preselected population quantity using all 1,200 ranks. Splitting both variables at their respective sample medians gave 65.7\% agreement. To report both analyses we allocated .025 error probability to each, giving at least 95\% simultaneous coverage. The split interval was [58.1,74.3]\% and the full-cohort interval [60.53,69.72]\%. The latter clears 60\% at this width.
+
+For clarity, using the same outcomes twice in the rank check requires accounting for both uncertainties. At error level $\alpha=.025$, form order-statistic median intervals allocating $\alpha/8$ to each of the four median tails. For the two \emph{true} cuts the number of agreements in $n$ observations is binomial with parameter $a=\Prob(\mathbf{1}_{S_r<\mathrm{med}(S_r)}=\mathbf{1}_{V_L<\mathrm{med}(V_L)})$. Its two-sided exact interval covers $a$ except with probability at most $\alpha/2$. Enlarge that interval over all pairs of cuts in the median rectangle by sweeping sample breakpoints, including both sides of a tie. The union bound requires no independence between the median rectangle and the binomial count. For all 1,200 observations the agreement counts in that rectangle ranged from 769 to 796. The independent experiment strengthens the finite-width evidence for size 16. The asymptotic transfer still requires a bound uniform as widths grow.
+
+\subsection*{Conductance conditional on survival}
+At a fixed fraction of the independent calibration median $c$, specimens already disconnected receive the weak label. Among survivors the baseline always predicts strong. We fit a separate threshold and its direction on each training group of survivors for either conductance loss or largest connected size. Fits and evaluation use disjoint specimens. At $0.9c$ the overall accuracies were
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$L$ & Held-out survivors & Status alone & With conductance & With largest size\\\midrule
+16 & 586 & 76.8\% & 76.1\% & 76.6\%\\
+32 & 507 & 70.9\% & 75.7\% & 73.5\%\\
+48 & 265 & 66.5\% & 72.9\% & 74.8\%\\
+64 & 153 & 66.1\% & 63.3\% & 63.3\%\\
+\bottomrule\end{tabular}
+\end{center}
+The conductance rule corrected 58 baseline errors and introduced 27 at $L=32$; at $L=48$ those counts were 34 and 13. Paired one-sided exact discordant-pair tests give $p=0.00051$ and $0.00154$, respectively, both below $0.05/24$ for the family of four widths, three voltage fractions and two features. At $L=64$ the counts were 20 and 25. These tests condition on the calibration and training observations. The measured improvement concerns these fitted rules at these specified cutoffs. The archive gives all comparisons including the other two loading fractions. Neither feature has yet supplied a 90\%-accurate predictor using sparse threshold readings.
+
+\section{Questions for further work}
+The exact asymptotic cost at initiation supplies both a concrete upper algorithm and an optimality proof on an electrical network. Its uniform range ends far short of system-wide propagation. Three questions would materially affect the interpretation.
+\begin{enumerate}
+\item Can a growing connected seed, conditioned on its observed geometry and the load at which it formed, escape a surrounding annulus with a probability bound uniform in the state outside? Both arrest and alternative paths around shielded tips matter. A bound that can be iterated while controlling the applied voltage could connect initiation to $V_L/L$.
+\item Does any fixed-size connected median label have limiting agreement with the global label bounded away from 60\% on the high side? The connected proposition would immediately transfer an area lower bound in that case. For growing sizes the agreement and the inspection complexity must both be controlled.
+\item Can measurements chosen using thresholds alone approximate a propagation signal early enough to predict failure? A gain curve along one policy estimates what that policy learns. A lower bound on the optimal budget must control every policy, including ones with rare informative transcripts.
+\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{kahng} B. Kahng, G. G. Batrouni, S. Redner, L. de Arcangelis and H. J. Herrmann, Electrical breakdown in a fuse network with random, continuously distributed breaking strengths, \emph{Phys. Rev. B} 37 (1988), 7625. \href{https://doi.org/10.1103/PhysRevB.37.7625}{doi:10.1103/PhysRevB.37.7625}.
+\bibitem{nukala} S. Nukala, P. K. V. V. Nukala, S. Simunovi\'c and F. Guess, Crack-cluster distributions in the random fuse model, \emph{Phys. Rev. E} 73 (2006), 036109. \href{https://doi.org/10.1103/PhysRevE.73.036109}{doi:10.1103/PhysRevE.73.036109}.
+\bibitem{yao} A. C.-C. Yao, The complexity of pattern matching for a random string, \emph{SIAM J. Comput.} 8 (1979), 368--387. \href{https://doi.org/10.1137/0208029}{doi:10.1137/0208029}.
+\bibitem{sbfe} L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter, Adaptivity gaps for the stochastic Boolean function evaluation problem (2022). \href{https://arxiv.org/abs/2208.03810}{arXiv:2208.03810}.
+\end{thebibliography}
+\end{document}

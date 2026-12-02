@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,top=.74in,bottom=.74in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{08655C}\definecolor{ink}{HTML}{193533}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{teal}Random fuse networks \enspace / \enspace Optimal crack inspection}\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\newcommand{\titleline}[2]{{\small\sffamily\bfseries\color{teal}#1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\id}{\mathrm{Id}}\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{document}
+\titleline{ALIGNED RANDOM FUSE NETWORK}{The exact inspection cost of the first straight crack}
+On an aligned square cylinder of width $L$ and height $L$, let the $2L^2-L$ unit-conductance fuses have independent uniform $[0,1]$ strengths. At each step burn the edge minimizing its strength divided by its absolute unit-voltage current. Applied voltage is the running maximum of these requirements. Write $T_r$ for the first applied voltage at which $r$ consecutive vertical fuses in any single row have all burned, assigning infinity if this never occurs. An inspector can adaptively measure original thresholds and has unlimited computation.
+
+\subh{Inspection frontier}
+Put $n=L^2$ and take integer $r=r(L)\ge2$ with
+\[
+                         r^2\log(r+1)=o(\log L).
+\]
+This includes every fixed $r$. At worst-case budget $\lfloor\alpha n/r\rfloor$ for fixed $0\le\alpha\le1$, the optimal accuracy for predicting whether $T_r$ is below its population median tends to
+\[
+                   A(\alpha)=\tfrac32-2^{-\alpha}.
+\]
+Consequently
+\[
+            m^{(r)}_{90}(L)=(\log_2(5/3)+o(1))\,L^2/r.
+\]
+The coefficient is $0.7369656\ldots$. It is measured against $L^2/r$; there are $2L^2-L$ fuses in total. For each fixed length the share stays positive. For $r=\max(2,\lfloor(\log L)^{1/3}\rfloor)$, the required budget is asymptotic to $0.73697L^2/(\log L)^{1/3}$. This gives a vanishing measurement share for a growing straight-crack target in the actual electrical model.
+
+\subh{How an inspector attains it}
+Inspect roughly every $r$th vertical fuse in a chosen fraction of the rows. Every possible $r$-window in those rows crosses a measured site. A sufficiently strong site rules out all windows crossing it under the local tests below. Around the few weak hits, measure their neighbors and evaluate the local tests exactly. Exploring these hits costs $o(n/r)$ readings in probability, and a deterministic cap enforces the worst-case budget. Missing the first crack is then governed by the chance that all successful windows lie outside the selected rows. The lower bound shows arbitrary adaptive choices cannot asymptotically improve this tradeoff.
+
+\subh{Scope and prerequisites}
+The previous notes \emph{Fuse Voltage and Late Burns} and \emph{First Straight Cracks} supply the sharp spatial transfer bound, local inverse bound and same-row positivity. They are provided with the checks. Pages 2--3 verify the required uniformity for increasing $r$; substituting a growing length into a fixed-length limit would not suffice. Page 4 proves optimality. Page 5 proves the nonadaptive frontier. Page 6 tests one explicit bridge from this result to the global failure median $V_L$. The inspection frontier for $V_L$ remains open.
+
+\newpage
+\titleline{PROOF / UNIFORM ELECTRICAL APPROXIMATION}{Reducing the physical event to independent local tests}
+Let $P=B^T(BB^T)^{-1}B$ be the pristine transfer matrix, with interior incidence $B$. Orient verticals so their pristine drop is $1/L$. For a row window $w$ and deleted subset $F\subset w$ let
+\[
+ c_e(F)=1+P_{eF}(I-P_{FF})^{-1}{\bf1}.
+\]
+An isolated window succeeds at normalized field $p$ when repeatedly burning eligible sites $t_e\le p c_e(F)$ empties it. Entries of $P$ within one vertical row are nonnegative, as is the compressed inverse by its Neumann series. These positive currents increase under further row deletions; closure is order-independent. A normalized background anywhere in $[1-\eta,1+\eta]$ at each window site sandwiches its currents between $(1\pm\eta)c_e(F)$. These results follow from the same-row resolvent calculation in \emph{First Straight Cracks}, p. 2.
+
+Write $K_h$ for the $r$-dimensional volume of strengths yielding isolated success at field one in row $h$ without truncating strengths at one. Each surviving current factor lies between $1$ and $C r^3$: the local inverse bound is $C r^2$ and $|P_{ef}|\le1$. In particular $1\le K_h\le(Cr^3)^r$. Put $K_*=K_{\lfloor L/2\rfloor}$ and define $p=(\lambda/(nK_*))^{1/r}$ for $\lambda$ in a fixed compact subinterval of $(0,\infty)$. At these fields all thresholds in an isolated success are $\le C r^3p=o(1)$, so its probability is exactly $p^rK_h$.
+
+\subh{Weak sites and their exterior}
+Let $q=\log L$, $u=A r^3p$, $R=\lceil\exp(q/(4r))\rceil$, $k=\lceil10r\rceil$. Choose the absolute constant $A$ sufficiently large. Group the sites of strength $\le u$ by adjacency within midpoint distance $4R$. With probability tending to one all groups have at most $k$ sites: the rooted connected-set bound is $O(nu)(C R^2u)^{k-1}=o(1)$, since $\log(R^2u)\le-3q/(2r)+O(\log(r+1))$. Also the number of weak sites is $O(nu)$ with high probability (here $nu\to\infty$). Uniformly over all sites the far absolute transfer sum from weak sites at distance $>R$ is $F_*\le C(uq+q/R^2)$. This uses $|P_{ef}|\le C/(1+d)^2$ and binomial bounds of $C(ud^2+q)$ weak sites in each dyadic annulus, union-bounded over all centers and annuli.
+
+For grounded subsets of the weak sites the block-diagonal inverse norm is at most $Ck^2$, by the planar detour estimate. Since $k^2F_*=o(1)$, block inversion bounds missing drops by $2Ck^2/L$. Every live site sees at most $k$ near deletions, so its absolute unit-voltage current is at most $C'(1+k^3)/L$. Taking $A$ larger than this coefficient relative to $r^3$ keeps all physical burns weak through voltage $Lp$ by induction. Nonzero-current removal preserves grounding, and the total conductance loss is at most $O(uk^2)=o(1)$. The mesh still conducts.
+
+The expected number of all-weak candidate windows with an extra weak neighbor within $4R$ of the window is $O(nu^r(r+R)^2u)=o(1)$. Indeed $nu^r\le (Cr^3)^r O(1)$ and $q/r\gg r\log(r+1)$. With high probability every candidate is isolated from external deletions by distance $>R$. External normalized drops at its live or missing sites change the background by at most $\eta=2Ck^2 F_*$, where $r\eta=o(1)$. Following the true burns gives the upper isolated closure, and testing the final stable state against the lower closure gives the reverse inclusion, exactly as for fixed $r$. These comparisons use fields $p(1\pm\eta)$; every success at either field is an all-weak candidate.
+
+\newpage
+\titleline{PROOF / RARE EVENTS}{A uniform estimate for arbitrary families of windows}
+For all rows at distance at least $\sqrt L$ from both bars, $K_h/K_*=1+o(1)$ uniformly. Indeed the direct part of the doubled-torus dipole kernel is the same on every row by translation. The odd-reflected dipoles contribute $O(1/L)$ per entry by the sharp torus decay estimate. Hence the row matrices differ entrywise by at most $C/L$. For each $F$ their inverses have row norms at most $C r^2$. The resolvent identity bounds the difference of inverse row norms in the sense $\|D_h^{-1}-D_*^{-1}\|_\infty\le C r^5/L$, where $D=I-P_{FF}$. The resulting live current factors differ by at most $C r^6/L$. All are at least one. Sandwiching the isolated closures at these relative tolerances bounds the volume ratio by $(1\pm C r^6/L)^r=1+o(1)$. Boundary rows contribute total expected count at most $O(L^{-1/2})(Cr^3)^r=o(1)$.
+
+For \emph{every} deterministic set $U$ of starting positions, write $N_U$ for its number of isolated successes and $\mu_U=\E N_U$. Then, uniformly,
+\[
+ \mu_U=\lambda |U|/n+o(1),\qquad
+ \Prob(N_U=0)=e^{-\mu_U}+o(1).
+\]
+For the second claim use factorial moments of any fixed order $d$. Disjoint windows are independent. A tuple of distinct windows in $g$ overlap groups has at most $C_d n^g(C_dr)^{d-g}$ possible placements: connect each group by an overlap tree. If any group contains two distinct starts, the union of required sites has size at least $rg+1$. The overlapping contribution is therefore bounded by $C_d n^g(C_dr)^{d-g}u^{rg+1}=o(1)$, since $g,d$ are fixed and $q/r\gg r\log(r+1)$. Removing overlapping or repeated choices from the product of single-window probabilities also costs $o(1)$, for instance by using the maximal individual probability $u^r\le n^{-1}(Cr^3)^r$ and counting at most $C_d r n^{d-1}$ such tuples. These estimates are independent of $U$. Thus the factorial moments are $\mu_U^d+o(1)$. The finite Bonferroni bounds for a void, with successively larger fixed truncation orders, give the displayed uniform estimate because $\mu_U$ is bounded.
+
+\subh{Using the actual population median}
+For the full family, expected counts at the two comparison fields differ by $o(1)$ because $r\eta=o(1)$. The closures are nested, so their ORs differ with probability $o(1)$. The actual event of first-crack formation by $Lp$ is therefore coupled on the same thresholds to the isolated-window OR with error $o(1)$. Its probability is $1-e^{-\lambda}+o(1)$ uniformly for the stated $\lambda$. Equivalently $n K_* (T_r/L)^r$ converges to a mean-one exponential law. The finite part of $T_r$ has no atoms, being drawn from the finite set of state-dependent deterministic multiples of individual continuous thresholds for each $L$. The median is finite for large $L$. Bracket it using fixed $\lambda$ just above and below $\log 2$ to get $nK_*(\operatorname{median}(T_r)/L)^r\to\log 2$. The coupling and uniform void law now hold at the true median with $\lambda=\log 2+o(1)$.
+
+\newpage
+\titleline{PROOF / INSPECTION}{The lower bound and the matching algorithm}
+Let $G$ be the success bit for the isolated-window OR at the true median cutoff, so $\Prob(G=0)=1/2+o(1)$. Let $T$ contain an inspector's random seed and its transcript, with at most $\lfloor\alpha n/r\rfloor$ reads. Each measured edge touches at most $r$ windows. Thus the family $U$ of windows touching no measurement has size at least $(1-\alpha)n$. Given $T$, all unread thresholds are still independent uniforms. The probability of no success in $U$ is given by the uniform void bound of page 3, applied to this now fixed family. Consequently
+\[
+  z_T=\Prob(G=0\mid T)\le Q+o(1),\qquad Q=2^{-(1-\alpha)}.
+\]
+The error bound is uniform over transcripts, including extreme observations. For $0\le z\le Q'$ with $1/2\le Q'\le1$, the convex function $\max(z,1-z)$ lies below the chord $1-z(1-Q')/Q'$. Apply this with $Q'=\min(1,Q+o(1))$ chosen as a deterministic upper bound. Since $\E z_T=1/2+o(1)$, the best possible accuracy is at most $3/2-2^{-\alpha}+o(1)$. The unconditional coupling transfers this conclusion to the actual physical label.
+
+\subh{A sparse survey at the optimal spacing}
+Fix $0<\beta<\alpha\le1$. Select $\lfloor\beta L\rfloor$ rows and read vertical fuses at columns $0,r,2r,\ldots<L$ in each. The periodic gap never exceeds $r$, and the cost is $\beta n/r+o(n/r)$. At each measured strength $\le u$, read up to $2r-2$ neighboring strengths in that row. This evaluates every possible successful isolated window in the selected rows: any success touches a measured site, and every strength in a successful window is at most $u$. The expected extra cost is $O(nu)=o(n/r)$. Cap the total at $\lfloor\alpha n/r\rfloor$; by Markov's inequality the cap interferes with probability $o(1)$. Report success if any evaluated window succeeds. The only error relative to $G$ occurs if the chosen rows have no success and the full mesh does. Its probability tends to $2^{-\beta}-1/2$. The physical success probability differs by $o(1)$. Letting $\beta$ increase to $\alpha$ yields the stated frontier, including $\alpha=1$ by taking limits from below. At zero budget random guessing attains $1/2$. Inverting the strictly increasing continuous frontier gives the 90\% constant.
+
+\subh{A possible bridge to the global failure label}
+Let $Y$ be the global failure median bit and $C_r$ the first-crack median bit. If a sequence of meshes has agreement $a_L=\Prob(Y=C_r)$, any 90\%-accurate global classifier agrees with $C_r$ with probability at least $a_L-0.10$. The same statement holds with $C_r$ complemented. Thus for a fixed $r$, a limiting agreement greater than $0.60$ in either orientation forces a positive-area read requirement along that sequence. If $a_L\to a>0.60$, the corresponding lower bound is $\liminf r m_{90}(L)/n\ge-\log_2(1.6-a)$. This is a sufficient transfer criterion; small agreement with each separate median bit leaves many other predictive mechanisms possible.
+\newpage
+\titleline{NONADAPTIVE INSPECTION}{The exact benefit of choosing the next measurement}
+Suppose all queried sites are chosen before any strengths are seen. Randomized placement independent of strengths is allowed. In the same range $r^2\log(r+1)=o(\log L)$, at budget $\lfloor x n\rfloor$ for $0\le x\le1$ the optimal nonadaptive accuracy tends to
+\[
+             \tfrac32-2^{-x},\qquad
+             m_{90,\mathrm{fixed}}^{(r)}(L)=(\log_2(5/3)+o(1))\,n .
+\]
+Thus the ratio of the nonadaptive and adaptive 90\% budgets is $(1+o(1))r$. For increasing $r$ a sparse nonadaptive survey fails even though the adaptive inspector on page 4 succeeds.
+
+\subh{Why partially observed windows do not improve the optimum}
+Condition on the chosen locations, yielding a deterministic set $S$. Split the starting positions into windows $F$ with every threshold measured, and all other windows $U$. Write $z_U=\Prob(N_U=0\mid X_S)$ for isolated tests at the median. Uniformly over $S$,
+\[
+              \E[(z_U-e^{-\mu_U})^2]=o(1).
+\]
+Its first moment follows from page 3. For its second moment, draw two independent completions conditional on the same $X_S$. Consider the union of the two copies of all tests in $U$. The expected count is $2\mu_U$. The same factorial-moment proof as on page 3 works with labeled windows, one family per copy. Disjoint physical windows use independent variables. A group of two or more distinct labeled overlapping tests needs at least $r+1$ distinct weak variables. For different starts their physical union has at least $r+1$ sites; for the same start in different replicas the window belongs to $U$, hence at least one site is drawn twice independently. Counting overlap groups costs only an extra $2^d$ at any fixed factorial order $d$. The joint void, equal to $\E z_U^2$, is $e^{-2\mu_U}+o(1)$ uniformly. This proves the bound.
+
+The full conditional probability of no success is zero if a fully observed window succeeds and equals $z_U$ otherwise. Since $\mu_U\le\log 2+o(1)$, the constant $e^{-\mu_U}$ is at least $1/2-o(1)$. The expected advantage of Bayes prediction over simply reporting whether a fully observed window succeeded is consequently $o(1)$: on the only branch where decisions can differ it is at most $\E(1-2 z_U)_+$. The simple rule's error is the void probability for $F$ minus the void probability for all windows, namely $e^{-\mu_F}-1/2+o(1)$.
+
+At most $|S|$ windows can be fully observed, since each requires its own starting site. Thus $\mu_F\le x\log 2+o(1)$, yielding the stated optimal upper accuracy, also upon averaging independent location randomness. Reading the complete vertical strengths of $\lfloor xL\rfloor$ rows and evaluating their tests attains equality. The same-realization coupling transfers the result to the genuine physical label.
+
+\subh{Interpretation}
+An initial periodic survey touches many potential cracks with few readings. Nonadaptive placement would spend the follow-up cost around every sampled site. The adaptive rule pays only at unusually weak thresholds. The factor-$r$ difference quantifies the benefit of this choice.
+\newpage
+\titleline{INDEPENDENT VALIDATION}{First cracks as predictors of ultimate failure}
+I calibrated the first-pair, triple and four-fuse medians using the earlier 3,540 trajectories. The failure-voltage medians use separate calibration arrays (6,000, 6,000, 3,000 and 400 specimens). The new validation set contains 4,830 independent trajectories. The table reports out-of-sample agreement with the below-median global failure label. Each single-time rule predicts early global failure if that crack arrived below its calibrated median. A fourth predictor combines all three times by classifying each into training terciles and taking the training majority label in each of the resulting 27 cells; ties predict above median.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Width & Specimens & Pair & Triple & Four & Combined\\\midrule
+16 & 2,000 & 50.8\% & 53.6\% & 54.4\% & 53.4\%\\
+32 & 1,500 & 50.8\% & 51.4\% & 52.9\% & 49.3\%\\
+48 & 850 & 50.7\% & 53.3\% & 54.5\% & 51.9\%\\
+64 & 480 & 55.6\% & 55.4\% & 48.8\% & 54.2\%\\\bottomrule
+\end{tabular}
+\end{center}
+The single-time estimates do not establish agreement above 60\% at any width. At widths 16 and 32 the simultaneous 95\% intervals for all three population-median agreements lie inside $[0.40,0.60]$. The larger widths have wider intervals. For example, pair agreement at width 64 has interval $[0.4498,0.6619]$ rounded outwards. For the interval family, independent binomial-order-statistic bounds allocate total error 0.025 over 16 calibration medians. Extremize validation agreement over the resulting cutoff rectangles and apply exact two-sided binomial limits, allocating the remaining 0.025 over 16 reported quantities. The combined rule is evaluated as fitted and only its true global label cutoff varies. These tests say nothing about optimal functions of the entire burn trajectory.
+
+\subh{Testing the optimal-budget survey on the actual mesh}
+For pairs, the isolated success condition in row $h$ is $\min(t_1,t_2)\le p$ and $\max(t_1,t_2)\le p[1+P_{01}/(1-P_{00})]$ at $p=\operatorname{median}(T_2)/L$. The experiment uses calibrated $p$ and the finite-cylinder transfers for that row. The adaptive inspector proceeds row by row, measures alternate columns, and queries neighbors around weak hits until success or its hard cap $Q=\lfloor\log_2(5/3)L^2/2\rfloor$. The two fixed surveys inspect all vertical thresholds in as many complete rows as fit. Scores below are validation accuracies for the actual first-pair event at the calibration cutoff.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Width & $Q$ & Adaptive, $Q$ & Fixed rows, $Q$ & Fixed rows, $2Q$\\\midrule
+16 & 94 & 84.1\% & 69.9\% & 85.7\%\\
+32 & 377 & 87.5\% & 70.8\% & 88.7\%\\
+48 & 848 & 85.5\% & 71.3\% & 86.6\%\\
+64 & 1,509 & 90.4\% & 75.0\% & 90.8\%\\\bottomrule
+\end{tabular}
+\end{center}
+The numerical percentages are descriptive. The asymptotic optimality proof and its lower bound do not use these data. The unseen specimen's physical history is used only to score the classifier.
+\end{document}
