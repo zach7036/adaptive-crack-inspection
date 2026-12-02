@@ -6,9 +6,13 @@ How many fuse strengths must an inspector measure to predict when a crack will f
 
 ## Main result
 
-To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive budget is asymptotic to $\\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $r^2\\log(r+1)=o(\\log L)$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
+To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive budget is asymptotic to $\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $r^2\log(r+1)=o(\log L)$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
 
 For the first *connected* crack of any fixed size, allowing turns and branches, the manuscript derives an area-order inspection cost. Whether a vanishing fraction of measurements suffices to predict **global electrical failure** remains open.
+
+## Larger meshes and global failure
+
+The [follow-up study](propagation/FINDINGS.md) tests the 16-fuse criterion through width 128 and derives an inspection lower bound from pairs of specimens that differ only in hidden weak regions. Read the [PDF addendum](propagation/Global_Failure_Addendum.pdf) or explore the [specimen-level data and reproduction instructions](propagation/README.md).
 
 ## Reproduce the results
 
