@@ -18,9 +18,9 @@ $$
 2. *(Adaptive).* For any randomized adaptive inspector,
 $$
  \sum_{\mathcal O}\frac{q_{\mathcal O}^2}{|\mathcal O|}
- \;\ge\; 2\alpha^2 - \frac{1}{2|G|},
+ \;\ge\; 4\alpha^2,
  \qquad\text{so}\qquad
- \bar m \;\ge\; \sqrt{\left(2\alpha^2 - \frac{1}{2|G|}\right)\min_{\mathcal O}|\mathcal O|}.
+ \bar m \;\ge\; \sqrt{\left(4\alpha^2\right)\min_{\mathcal O}|\mathcal O|}.
 $$
 
 ### Proof of Part 1 (nonadaptive)
@@ -52,44 +52,15 @@ On the other hand, the Bayes-optimal accuracy satisfies $\alpha\le \mathbb E|\ma
 
 ### Proof of Part 2 (adaptive)
 
-Let $h(X,R)=2\hat Y(X,R)-1\in\{-1,+1\}$ be the signed prediction of the inspector, with mean $\mu=\mathbb E[h(X,R)]$. Draw independent copies $(R_g)_{g\in G}$ of the internal seed, independent of $X$. For each $g\in G$, run the shifted inspector on $X$:
-$$
- h_g := h(g^{-1}\cdot X, R_g), \qquad Q_g := g\cdot Q(g^{-1}\cdot X, R_g), \qquad \bar h_g := h_g - \mu.
-$$
-By $G$-invariance of $Y$ and $X$, $\mathbb E[(2Y-1)\bar h_g]=\mathbb E[(2Y-1)h_g]=2\alpha$ (since $\mathbb E[2Y-1]=0$) and $\mathbb E[\bar h_g^2]=1-\mu^2\le 1$.
+First symmetrize the inspector with an independent uniform group element. Its per-coordinate query probability is $d_e=q_{\mathcal O(e)}/|\mathcal O(e)|$. For a fixed combined seed $r$ write $h_r\in\{-1,1\}$ for the signed output and $d_e(r)$ for its query probability. Put $H(X)=\mathbb E_r h_r(X)$. Since the target is balanced, Cauchy–Schwarz gives $4\alpha^2\le\operatorname{Var}H$.
 
-Fix distinct $g,g'\in G$, and let $X'$ be an independent copy of $X$ (independent of $X$ and all seeds). Form the hybrid configuration $X^{(g)}$ by setting $X^{(g)}_e=X'_e$ for $e\in Q_g$ and $X^{(g)}_e=X_e$ for $e\notin Q_g$. Define $\widetilde h_{g'}:=h((g')^{-1}\cdot X^{(g)},R_{g'})$ and $\widetilde Q_{g'}:=g'\cdot Q((g')^{-1}\cdot X^{(g)},R_{g'})$.
+For fixed seeds $r,s$, overwrite the coordinates inspected by tree $r$ in their actual query order using an independent input. Each intermediate hybrid has product law conditional on the preceding transcript. The final hybrid is independent of $h_r(X)$. Telescoping the change in $h_s$ and using $|h_r|=1$ gives
+$$
+ |\operatorname{Cov}(h_r,h_s)|\le 2\sum_e d_e(r)\Pr(h_s(X)\ne h_s(X^{\oplus e})).
+$$
+Conditional on all coordinates except $e$, tree $s$ either reaches $e$ for every possible value at $e$, or never reaches it. In the former case independent draws at $e$ give distinct binary outputs with probability $2p(1-p)\le1/2$. Thus the flip probability is at most $d_e(s)/2$. Averaging over independent seeds $r,s$ gives $4\alpha^2\le\operatorname{Var}H\le\sum_e d_e^2=\sum_{\mathcal O}q_{\mathcal O}^2/|\mathcal O|$. This includes equal spatial translations without a diagonal penalty. [Two-function OSSS covariance inequality](https://www.cs.cmu.edu/~odonnell/papers/dt-influences.pdf)
 
-Conditional on the entire transcript $\mathcal T_g$ of the $g$-shifted inspector (which determines $h_g$ and $Q_g$), every coordinate in $Q_g$ is overwritten in $X^{(g)}$ by fresh $X'$ and every coordinate outside $Q_g$ was never read by $\mathcal T_g$. Hence $(X^{(g)},R_{g'})$ is independent of $\mathcal T_g$ and has the exact original product law. Consequently:
-
-1. $\mathbb E[h_g \widetilde h_{g'}]=\mathbb E[h_g]\mathbb E[\widetilde h_{g'}]=\mu^2$, so
-$$
- \mathbb E[\bar h_g \bar h_{g'}]
- = \mathbb E[h_g h_{g'}] - \mu^2
- = \mathbb E[h_g(h_{g'}-\widetilde h_{g'})].
-$$
-2. Because $X$ and $X^{(g)}$ agree outside $Q_g$ and both runs of the $g'$-shifted inspector share seed $R_{g'}$, their transcripts coincide whenever $\widetilde Q_{g'}\cap Q_g=\emptyset$. Since $|h_g|=1$ and $|h_{g'}-\widetilde h_{g'}|\le 2$,
-$$
- |\mathbb E[\bar h_g \bar h_{g'}]| \le 2\Pr(Q_g \cap \widetilde Q_{g'}\ne\emptyset).
-$$
-3. For each fixed $g'\in G$, the pair $(Q_g,\widetilde Q_{g'})$ has the same joint law as $(Q_g, g'\cdot Q(X',R'))$ with $Q(X',R')$ independent of $Q_g$. By linearity of expectation over $g'\in G$,
-$$
- \sum_{g'\ne g}\Pr(Q_g\cap \widetilde Q_{g'}\ne\emptyset)
- \le \sum_{g'\in G}\mathbb E\big|Q_g\cap (g'\cdot Q(X',R'))\big|
- = \mathbb E\left[\sum_{e\in Q_g}\sum_{e'\in Q(X',R')}\sum_{g'\in G}\mathbf 1_{g'\cdot e'=e}\right]
- = \sum_{\mathcal O}\frac{|G|}{|\mathcal O|}\,q_{\mathcal O}^2,
-$$
-because each pair $(e,e')$ in the same orbit $\mathcal O$ has exactly $|G|/|\mathcal O|$ group elements mapping $e'$ to $e$, and pairs in different orbits have none.
-
-Now set $S=\sum_{g\in G}\bar h_g$. By Cauchy–Schwarz against $2Y-1$ (which has unit second moment),
-$$
- (2\alpha|G|)^2
- = \big(\mathbb E[(2Y-1)S]\big)^2
- \le \mathbb E[S^2]
- = \sum_{g\in G}\mathbb E[\bar h_g^2] + \sum_{g\ne g'}\mathbb E[\bar h_g\bar h_{g'}]
- \le |G| + 2|G|^2\sum_{\mathcal O}\frac{q_{\mathcal O}^2}{|\mathcal O|}.
-$$
-Dividing by $2|G|^2$ yields $\sum_{\mathcal O} q_{\mathcal O}^2/|\mathcal O|\ge 2\alpha^2 - \frac{1}{2|G|}$. Using $\sum_{\mathcal O} q_{\mathcal O}^2\le (\sum_{\mathcal O}q_{\mathcal O})^2=\bar m^2$ gives the stated bound on $\bar m$. $\square$
+The fixed-set result is related to the transitive product-measure clue theorem. [Galicza and Pete](https://arxiv.org/abs/2010.10483)
 
 ## Consequences for global electrical failure
 
@@ -99,16 +70,16 @@ Apply Theorem 1 to the global breakdown median bit $Y=\mathbf 1_{V_L<\mathrm{med
   $$
    \bar m_{90,\mathrm{fixed}}(L) \;\ge\; 0.64\,L,
    \qquad
-   \frac{q_{\mathrm{mid}}^2}{L} + \sum_{\mathcal O\ne\mathrm{mid}}\frac{q_{\mathcal O}^2}{2L} \;\ge\; 0.32 - \frac{1}{4L},
+   \frac{q_{\mathrm{mid}}^2}{L} + \sum_{\mathcal O\ne\mathrm{mid}}\frac{q_{\mathcal O}^2}{2L} \;\ge\; 0.64,
    \qquad
-   \bar m_{90}(L) \;\ge\; \sqrt{0.32\,L - \tfrac14}.
+   \bar m_{90}(L) \;\ge\; 0.8\sqrt L.
   $$
   Any nonadaptive inspector avoiding the single central symmetry row (e.g., reading only vertical fuses on even $L$) requires $\bar m_{90,\mathrm{fixed}}(L)\ge 1.28\,L$, and any row-balanced adaptive policy ($\max_{\mathcal O} q_{\mathcal O}\le C\bar m/L$) satisfies $\bar m_{90}(L)=\Omega(L)$.
 * **Bi-periodic $L\times L$ torus** (twisted unit vertical cohomology drop $\omega^0=1/L$ on vertical edges and $0$ on horizontal edges, $2L^2$ fuses, full translation group $G=(\mathbb Z/L\mathbb Z)^2$ acting freely with two orbits of size $L^2$):
   $$
    \bar m_{90,\mathrm{fixed}}^{\mathrm{torus}}(L) \;\ge\; 0.64\,L^2,
    \qquad
-   \bar m_{90}^{\mathrm{torus}}(L) \;\ge\; \sqrt{0.32\,L^2 - \tfrac12} \approx 0.5657\,L.
+   \bar m_{90}^{\mathrm{torus}}(L) \;\ge\; 0.8 L.
   $$
   In particular, **nonadaptive global failure prediction on the bi-periodic torus requires area-order $\Theta(L^2)$ measurements** (and $(1-2\varepsilon)^2 L^2$ at accuracy $1-\varepsilon$).
 
@@ -123,7 +94,7 @@ Apply Theorem 1 to the global breakdown median bit $Y=\mathbf 1_{V_L<\mathrm{med
 
 From each $X_g\sim\mathrm{Unif}[0,1)$ decode three mutually independent variables $(U_g,b_g,W_g)\sim\mathrm{Unif}(G)\times\mathrm{Bern}(1/2)\times\mathrm{Unif}[0,1)$ by partitioning $[0,1)$ into $2N$ equal subintervals. Define the functional graph $F(X)$ with outgoing edge $g\mapsto f(g):=g\cdot U_g$, let $C_{\mathrm{all}}\subseteq G$ be the (nonempty) set of all directed-cycle vertices of $F(X)$, let $u^*=\arg\max_{u\in C_{\mathrm{all}}} W_u$ (unique a.s.), and put $Y_{\mathrm{cyc}}(X):=b_{u^*}$. Left multiplication by $h\in G$ induces an isomorphism $F(X)\to F(h\cdot X)$ preserving $(W,b)$, so $Y_{\mathrm{cyc}}$ is $G$-invariant; conditioning on $(U,W)$ shows $\Pr(Y_{\mathrm{cyc}}=1)=1/2$.
 
-**Adaptive algorithm.** Sample $K$ independent uniform starting vertices $v_1,\dots,v_K\in G$. Follow each directed path $v_j\mapsto f(v_j)\mapsto\cdots$ until it hits an already-queried vertex or closes a cycle, adding newly discovered cycle vertices to $C_{\mathrm{seen}}$. Abort and output $0$ if total queries reach a cap $B$; otherwise output $b_{\hat u}$ where $\hat u=\arg\max_{u\in C_{\mathrm{seen}}} W_u$.
+**Adaptive algorithm.** Sample $K$ independent uniform starting vertices $v_1,\dots,v_K\in G$. Follow each directed path $v_j\mapsto f(v_j)\mapsto\cdots$ until it hits an already-queried vertex or closes a cycle, adding newly discovered cycle vertices to $C_{\mathrm{seen}}$. Abort and output $0$ if another query would exceed the cap $B$; otherwise output $b_{\hat u}$ where $\hat u=\arg\max_{u\in C_{\mathrm{seen}}} W_u$.
 
 1. *Query count.* Each walk visits $T_j$ distinct newly queried vertices with $\Pr(T_j>t)\le\prod_{i=1}^{t}(1-i/N)\le e^{-t^2/(2N)}$ for $t\ge 0$, so $\mathbb E[T_j]\le 1+\int_0^\infty e^{-x^2/(2N)}dx=1+\sqrt{\pi N/2}$. Thus the uncapped total satisfies $\mathbb E[Q_{\mathrm{unc}}]\le K(1+\sqrt{\pi N/2})$. Setting $B=\lceil \frac{3K}{\varepsilon}(1+\sqrt{\pi N/2})\rceil$ gives $\Pr(Q_{\mathrm{unc}}>B)\le \varepsilon/3$ by Markov's inequality.
 2. *Lower tail of $|C_{\mathrm{all}}|$.* Choosing $k$ cycle vertices, a permutation on them, and a rooted forest on $G$ rooted at them (counted by Cayley's formula $k N^{N-k-1}$) gives

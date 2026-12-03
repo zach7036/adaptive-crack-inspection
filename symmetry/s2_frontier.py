@@ -42,7 +42,7 @@ def eval_policies_torus(x, L, cutoff_s):
     hmat = x[L * L :].reshape(L, L)
 
     # 1. Adaptive survey: even columns in floor(2*BETA_90*L) rows, follow up weak hits <= C_VV * p.
-    # Enforce hard budget cap floor(BETA_90 * L^2) + slack only for finite-L check; we also track exact reads.
+    # Count all probe calls, including duplicates. This finite-width check runs without a cap.
     rows_adapt = min(L, int(round(2.0 * BETA_90 * L)))
     adapt_hit = False
     adapt_reads = 0

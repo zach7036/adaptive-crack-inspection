@@ -6,17 +6,17 @@ This study pairs the [unconditional symmetry and single-fuse influence theorems]
 
 On the bi-periodic torus, every fuse lies in one of two translation orbits (vertical or horizontal, each of size $L^2$). By Proposition 3 in [symmetry-bounds.md](symmetry-bounds.md), $\bar m_{90}^{\mathrm{torus}}(L)\ge 0.40/\max(\mathrm{Inf}_v,\mathrm{Inf}_h)$ with no 20% disagreement cliff. Independent calibration samples contain 1,500, 1,000, and 600 trajectories at widths 16, 24, and 32; independent influence panels contain 2,000, 1,200, and 800 specimens. Simultaneous 95% intervals sweep exact binomial order-statistic median bands (total error 0.025 across three widths) and invert exact Clopper–Pearson intervals across the six orbit-width endpoints (total error 0.025).
 
-| Width | Torus median $V_L$ | $\mathrm{Inf}_v$ (95% sim.) | $\mathrm{Inf}_h$ (95% sim.) | Total $I(Y)$ | $\mathbb E[\deg(V_L)]$ | Certified $\bar m_{90}$ (influence) | Exact $\bar m_{90}$ (symmetry) | Exact fixed $\bar m_{90}$ |
+| Width | Torus median $V_L$ | $\mathrm{Inf}_v$ (95% sim.) | $\mathrm{Inf}_h$ (95% sim.) | Total $I(Y)$ | $\mathbb E[\deg(V_L)]$ | Hard-cap $m_{90}$ lower bound (influence) | Hard-cap $m_{90}$ lower bound (symmetry) | Fixed hard-cap lower bound |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 16 | 4.741 | 3.75% (2.56–5.65%) | 2.00% (0.87–3.07%) | 14.7 | 16.6 | $\ge 8$ | $\ge 10$ | $\ge 164$ |
-| 24 | 6.076 | 1.75% (0.74–3.98%) | 1.58% (0.69–3.24%) | 19.2 | 21.4 | $\ge 11$ | $\ge 14$ | $\ge 369$ |
-| 32 | 7.233 | 2.62% (0.55–4.68%) | 0.63% (0.03–2.48%) | 33.3 | 26.4 | $\ge 9$ | $\ge 19$ | $\ge 656$ |
+| 16 | 4.741 | 3.75% (2.56–5.65%) | 2.00% (0.87–3.07%) | 14.7 | 16.6 | $\ge 8$ | $\ge 13$ | $\ge 164$ |
+| 24 | 6.076 | 1.75% (0.74–3.98%) | 1.58% (0.69–3.24%) | 19.2 | 21.4 | $\ge 11$ | $\ge 20$ | $\ge 369$ |
+| 32 | 7.233 | 2.62% (0.55–4.68%) | 0.63% (0.03–2.48%) | 33.3 | 26.4 | $\ge 9$ | $\ge 26$ | $\ge 656$ |
 
 Three structural findings stand out:
 
 1. **Torus and cylinder share the same bulk failure scale.** Toroidal medians ($4.741, 6.076, 7.233$) match cylindrical medians ($4.671, 6.063, 7.257$) within 1.5% at $L=16$, 0.2% at $L=24$, and 0.3% at $L=32$.
 2. **Total influence and Efron–Stein Fourier degree grow roughly linearly with $L$.** On the torus, $\mathbb E[\deg(V_L)]=\tfrac12\sum_e\mathbb E[(V_L-V_L^{\oplus e})^2]/\mathrm{Var}(V_L)$ increases smoothly as $16.6 \to 21.4 \to 26.4$, and total binary influence $I(Y)=\sum_e\mathrm{Inf}_e(Y)$ rises from $14.7$ to $33.3$ (and from $14.4$ to $22.9$ on the cylinder). This matches the physical expectation that the number of pivotal fuses scales with the length of the macroscopic separating crack ($\ge (1+1/320)L$ on the torus).
-3. **Both bounds align at $\Omega(L)$ on the torus.** Because $\mathrm{Inf}_v$ scales near $I(Y)/L^2\sim 1/L$, the hybrid-copy influence bound and the exact analytical group-symmetry bound ($\sqrt{0.32 L^2-1/2}\approx 0.566L$) both scale linearly in $L$, while the analytical bound requires no simulation or median-band inflation. Complete results: [torus-influence-results.csv](torus-influence-results.csv) · [torus-noise-results.csv](torus-noise-results.csv).
+3. **The torus symmetry bound is unconditional at every width.** It gives an expected-cost lower bound of $0.8L$. Integer ceilings in the table apply to worst-case hard caps. The three measured sizes leave the influence exponent unresolved. Complete results: [torus-influence-results.csv](torus-influence-results.csv) · [torus-noise-results.csv](torus-noise-results.csv).
 
 ## Extreme noise sensitivity of global failure on the cylinder
 
@@ -52,3 +52,5 @@ Resampling the **right half of columns** flips the global median label 45.6%, 44
 ## Exact $S_2$ connected-pair law and $3\times$ adaptivity gap
 
 An additional 8,200-trajectory verification ([s2_frontier.py](s2_frontier.py), [s2-frontier-results.csv](s2-frontier-results.csv)) tests the exact connected-pair theorem ($\kappa_{\mathrm{conn},2}=(\tfrac{8}{\pi}-1)+4(1-\tfrac{2}{\pi})=3$, $\mathrm{med}(S_2)\to\sqrt{\log 2/3}=0.48068$, $\mathrm{VV}$ share $51.55\%$, $\mathrm{VH}$ share $48.45\%$, optimal adaptive $90\%$ budget $0.4863\,L^2$, optimal nonadaptive $90\%$ budget $1.4571\,L^2$, gap $2.9964\times$) on both $T_L$ and $C_L$ through width 64. On $T_L$, the $\mathrm{VV}/\mathrm{VH}$ shares reach $51.83\%/48.17\%$ at $L=64$ (zero $\mathrm{HH}$ pairs), and the adaptive survey (using $0.508\,L^2$ reads at $L=64$) matches the $88.2\%$ accuracy of the $1.457\,L^2$ nonadaptive survey while the $0.486\,L^2$ nonadaptive survey achieves only $66.7\%$.
+
+The finite-width pair-survey experiment scores against the limiting median, rounds the survey rows, and counts repeated reads without imposing a hard cap. The width-specific median comparison in the [disorder follow-up](../disorder/README.md) uses two exact fixed budgets.

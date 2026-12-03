@@ -1,0 +1,34 @@
+\subsection{A disorder transition in optimal fixed pair inspection}\label{sec:disorder}
+Let the independent thresholds have continuous distribution function $F$ on $[0,1]$, regularly varying at zero with index $b>0$: $F(tx)/F(t)\to x^b$ for every fixed $x>0$. Set $t_L=F^{-1}(1/L)$ using the lower quantile. Write
+\[
+ C=4/\pi,\qquad H=1-2/\pi,\qquad A=2C^b-1,\qquad B=4H^b,\qquad K=A+B .
+\]
+
+\begin{theorem}[Optimal pair surveys for a regularly varying lower tail]
+On the aligned cylinder and on the vertically driven torus,
+$\Prob(S_2>sLt_L)\to\exp(-K s^{2b})$ for fixed $s>0$.
+At adaptive budget $\lfloor zL^2\rfloor$ ($0\le z\le1$), or fixed budget $\lfloor xL^2\rfloor$ ($0\le x\le2$, capped by the number of fuses), the limiting optimal accuracy for the population-median bit is $3/2-2^{-f}$ with respective exponents
+\[
+ f_{\rm adapt}(z)=\frac{A\min(2z,1)+Bz}{K},\qquad
+ f_{\rm fixed}(x)=
+ \begin{cases}
+ x/2,& A\le B,\\
+ [A\min(x,1)+B(x-1)_+]/K,& A>B.
+ \end{cases}
+\]
+There is a unique transition $b_*=0.9560791876\ldots$ satisfying $2(4/\pi)^{b_*}-1=4(1-2/\pi)^{b_*}$. Below it a patch containing both fuse orientations is optimal at every fixed budget. Above it an optimal fixed survey exhausts vertical fuses before allocating reads to horizontal ones. At equality both designs attain the frontier.
+\end{theorem}
+
+\begin{proof}
+Put $p=st_L$. A bulk isolated VV pair succeeds iff its smaller threshold is at most $p$ and its larger one at most $Cp$ in the limiting local field. Its probability is $2F(p)F(Cp)-F(p)^2\sim A s^{2b}/L^2$. A VH pair succeeds when its vertical threshold is at most $p$ and its horizontal threshold is at most $Hp$, giving $F(p)F(Hp)\sim H^b s^{2b}/L^2$. There is one VV placement and four VH placements per bulk vertical edge. The limiting HH test has zero mass.
+
+Here are the changes needed to pass from these isolated tests to the physical dynamics. In the fixed-size isolation proof above, mark edges with threshold at most $Dp$ for a sufficiently large fixed $D$. Their probability is $O_D(1/L)$. With $R=\lceil L^{1/8}\rceil$, the rooted connected-set bound for a weak group of size 20 is $O(L)(O(R^2/L))^{19}=o(1)$. The expected number of all-weak adjacent pairs with a third weak site within $4R$ is $O(L^2 F(Dp)^2 R^2 F(Dp))=o(1)$. Boundary pairs within $\sqrt L$ of a bus contribute $O(L^{-1/2})$. The far-transfer estimate is $O(F(Dp)\log L+(\log L)/R^2)=o(1)$ uniformly, by the same binomial shell argument. The block inverse and unit-dipole bounds therefore cap all live currents by a fixed multiple of $1/L$ through $Lp$ by induction, on choosing $D$ above that multiple. The normalized exterior field at every isolated pair differs from the pristine field by $o(1)$ before and after its first deletion. Thus only thresholds close to the limiting decision boundaries can change the local result, including a horizontal threshold close to zero. Conditional on both strengths being at most $Dp$, their values divided by $p$ converge weakly to independent variables on $[0,D]$ with CDF $(x/D)^b$. This limit assigns zero mass to the finite collection of decision lines. The expected number of exceptional pairs is $O(L^2F(Dp)^2)o(1)=o(1)$. This also handles $b<1$, where the limiting density is unbounded at zero.
+
+For any deterministic subfamily of the local pair tests the void probability is $e^{-\mu}+o(1)$ uniformly, where $\mu$ is its total success intensity. In each fixed factorial moment, disjoint placements factor. A connected overlapping cluster containing at least two distinct placements needs at least three independent weak thresholds and has $O(L^2)$ possible locations, giving $O(L^2 F(Dp)^3)=o(1)$. The same argument for two conditionally independent completions applies to partially observed pairs: distinct copies of the same incomplete pair also need at least three independent weak values. Truncating inclusion--exclusion at fixed orders and then increasing the orders gives uniform void errors since the intensities are bounded. This proves the physical survival limit and, by continuity and strict increase of its limiting CDF, $\med(S_2)/(Lt_L)\to(\log2/K)^{1/(2b)}$. The same reductions apply at these convergent rescaled cutoffs.
+
+At the median, suppose a cap $zL^2$ is available. A query touches at most two VV pairs and four VH pairs. Thus their touched intensity fraction is at most $f_{\rm adapt}(z)+o(1)$. Conditional on a transcript the completely untouched tests retain their original law, so the chord bound of Theorem~\ref{thm:straight} applies. Survey alternate columns of verticals first and fill the complementary columns afterward, exactly as in the uniform proof. Follow up all touched weak sites locally. Their expected extra cost is $O(L^2 F(Dp))=O(L)$, so any fixed positive budget slack suffices with probability tending to one. Let the slack tend to zero. This attains the claimed touched fraction.
+
+For fixed reads with vertical and horizontal densities $v,h$ in units of $L^2$, the fully observed intensity fraction is at most $[Av+B\min(v,h)]/K$ by the degree counts. Incomplete placements give $o(1)$ Bayes advantage beyond this void calculation by the two-completion bound. Maximizing over $v+h\le x$, $0\le v,h\le1$, gives the displayed branches. For $A<B$, read both orientations in a contiguous patch of $\lfloor xL/2\rfloor$ rows: boundary losses are $O(L)$ placements. For $A>B$, read complete vertical rows, then horizontal edges once all verticals are read. Rounding costs $O(L)$ and can be absorbed under the cap. At $A=B$ either construction attains the common value. Finally $A$ strictly increases from 1 and $B$ strictly decreases from 4 to 0 as $b$ increases, proving uniqueness of the transition.
+\end{proof}
+
+At width 32, a separate comparison used exactly $L^2$ readings per fixed survey and physical initiation times. At $b=0.5$ the patch accuracy exceeded all-vertical accuracy by 7.19 percentage points (simultaneous 95\% interval 1.67 to 12.50). At $b=2$ all-vertical accuracy exceeded patch accuracy by 14.25 points (8.69 to 19.72). Each exponent used 1,200 independent calibrations and 1,600 paired validation specimens. The intervals include uncertainty in the width-specific population median. Details and specimen records accompany the manuscript in the \texttt{disorder/} directory.

@@ -75,7 +75,7 @@ def analyze_torus(directory):
 
         u_max = max(hi_v, hi_h)
         cert_m90 = math.ceil(0.40 / u_max)
-        sym_m90 = math.ceil(math.sqrt(0.32 * L * L - 0.5))
+        sym_m90 = math.ceil(0.8 * L)
         sym_fixed_m90 = math.ceil(0.64 * L * L)
 
         inf_rows.append(
@@ -196,7 +196,7 @@ def analyze_cylinder(directory):
                 inf_h_high=hi_h,
                 total_inf=total_inf,
                 efron_stein_deg=es_deg,
-                exact_m90_symmetry=math.ceil(math.sqrt(0.32 * L - 0.25)),
+                exact_m90_symmetry=math.ceil(0.8 * math.sqrt(L)),
                 exact_m90_nonadaptive=math.ceil(0.64 * L),
             )
         )

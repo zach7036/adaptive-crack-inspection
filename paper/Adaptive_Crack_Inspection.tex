@@ -20,6 +20,8 @@
 \newcommand{\med}{\operatorname{med}}
 \newcommand{\1}{\mathbf 1}
 \raggedbottom
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Adaptive Threshold Inspection and Crack Geometry in Random Fuse Networks}}
 
 \title{Adaptive Threshold Inspection, Crack Geometry, and Symmetry Bounds\\
 for Global Breakdown in Planar Random Fuse Networks}
@@ -30,7 +32,7 @@ for Global Breakdown in Planar Random Fuse Networks}
 \maketitle
 
 \begin{abstract}
-We study the adaptive query complexity and fracture geometry of the voltage-driven two-dimensional random fuse network with independent uniform $[0,1]$ fuse thresholds, on both the aligned $L\times L$ square cylinder and the bi-periodic $L\times L$ torus. First, for predicting whether the first straight crack of length $r$ forms below its population median voltage, we establish the exact asymptotic adaptive and nonadaptive inspection frontiers $\log_2(5/3)\,L^2/r$ and $\log_2(5/3)\,L^2$ uniformly over $r^2\log(r+1)=o(\log L)$, proving an exact factor-$r$ diverging adaptivity gap on an interacting electrical network. For the first connected dual crack $S_r$ of any fixed size $r\ge 2$, we prove an exact Poisson limit law, an anisotropy adaptivity gap of at least $2$ at high accuracy for every fixed $r\ge 2$ (driven by zero pristine horizontal current), and for $r=2$ an exact Kirchhoff cancellation $\kappa_{\mathrm{conn},2}=(\frac{8}{\pi}-1)+4(1-\frac{2}{\pi})=3$ yielding closed-form piecewise-linear adaptive ($0.4863\,L^2$) and nonadaptive ($1.4571\,L^2$) $90\%$ budgets---a super-size $2.9964\times$ adaptivity gap exceeding $r=2$---alongside the early-voltage survival bound $V_L>bL/(\log L)^4$ and early-burn recovery. Second, using an elementary cut-protection certificate from Kirchhoff's current law, we prove unconditionally that every simple winding burned cycle at global disconnection spans more than $\lfloor c\log L/\log\log L\rfloor$ dual rows ($c<1/2$, with stretched-exponential failure probability) and makes more than $n/400$ right-angle turns on the cylinder (sharpened to $n/160$ on the torus), forcing $\Omega(L)$ horizontal primal fuses into every disconnecting crack. We also give an exact non-asymptotic construction for every odd $L\ge 5$ and $1\le r\le L-3$ in which an $r$-fuse straight seed burns first and at most six subsequent guard burns drive both collinear tip currents to exact zero while the network conducts. Third, we prove general finite-group symmetry lower bounds for predicting any balanced invariant event from product-space queries, and show by an explicit random functional graph construction that both the nonadaptive $\Omega(|G|)$ and adaptive $\Omega(\sqrt{|G|})$ bounds are tight up to constants. Applied directly to global electrical failure $V_L<\med(V_L)$ with zero unproved physical assumptions, this settles nonadaptive global-failure prediction on the bi-periodic torus at area order ($\bar m_{90,\mathrm{fixed}}^{\mathrm{torus}}(L)\ge 0.64\,L^2$), proves $\bar m_{90}^{\mathrm{torus}}(L)\ge \sqrt{0.32\,L^2-1/2}=\Omega(L)$ adaptively on the torus, and proves $\bar m_{90,\mathrm{fixed}}(L)\ge 0.64\,L$ and $\bar m_{90}(L)\ge \sqrt{0.32\,L-1/4}$ on the cylinder (and $\Omega(L)$ for row-balanced policies). Finally, we develop paired-intervention and cliff-free single-fuse influence transfer bounds, together with exact two-sided finite-replica estimators, and evaluate them across over $130{,}000$ exact trajectories through width $128$: the exact $S_2$ law and $3\times$ gap match simulation through width $64$, width-$64$ four-fuse couplings are bounded below the $20\%$ transfer barrier (one-sided $95\%$ upper limit $16.64\%$), total single-fuse influence and Efron--Stein Fourier degree grow with $L$, and random nonadaptive inspection of even $95\%$ of all fuses is simultaneously certified below $90\%$ Bayes-optimal accuracy at widths $16$--$32$.
+We study the adaptive query complexity and fracture geometry of the voltage-driven two-dimensional random fuse network with independent uniform $[0,1]$ fuse thresholds, on both the aligned $L\times L$ square cylinder and the bi-periodic $L\times L$ torus. First, for predicting whether the first straight crack of length $r$ forms below its population median voltage, we establish the exact asymptotic adaptive and nonadaptive inspection frontiers $\log_2(5/3)\,L^2/r$ and $\log_2(5/3)\,L^2$ uniformly over $r^2\log(r+1)=o(\log L)$, proving an exact factor-$r$ diverging adaptivity gap on an interacting electrical network. For the first connected dual crack $S_r$ of any fixed size $r\ge 2$, we prove an exact Poisson limit law, an anisotropy adaptivity gap of at least $2$ at high accuracy for every fixed $r\ge 2$ (driven by zero pristine horizontal current), and for $r=2$ an exact Kirchhoff cancellation $\kappa_{\mathrm{conn},2}=(\frac{8}{\pi}-1)+4(1-\frac{2}{\pi})=3$ yielding closed-form piecewise-linear adaptive ($0.4863\,L^2$) and nonadaptive ($1.4571\,L^2$) $90\%$ budgets---a $2.9964\times$ adaptivity gap exceeding $r=2$---with an optimal fixed-survey transition at lower-tail exponent $b=0.956079\ldots$ for regularly varying disorder, alongside the early-voltage survival bound $V_L>bL/(\log L)^4$ and early-burn recovery. Second, using an elementary cut-protection certificate from Kirchhoff's current law, we prove unconditionally that every simple winding burned cycle at global disconnection spans more than $\lfloor c\log L/\log\log L\rfloor$ dual rows ($c<1/2$, with stretched-exponential failure probability) and makes more than $n/400$ right-angle turns on the cylinder (sharpened to $n/160$ on the torus), forcing $\Omega(L)$ horizontal primal fuses into every disconnecting crack. We also give an exact non-asymptotic construction for every odd $L\ge 5$ and $1\le r\le L-3$ in which an $r$-fuse straight seed burns first and at most six subsequent guard burns drive both collinear tip currents to exact zero while the network conducts. Third, we prove general finite-group symmetry lower bounds for predicting any balanced invariant event from product-space queries, and show by an explicit random functional graph construction that both the nonadaptive $\Omega(|G|)$ and adaptive $\Omega(\sqrt{|G|})$ bounds for free actions are tight up to constants. Applied directly to global electrical failure $V_L<\med(V_L)$ with zero unproved physical assumptions, this settles nonadaptive global-failure prediction on the bi-periodic torus at area order ($\bar m_{90,\mathrm{fixed}}^{\mathrm{torus}}(L)\ge 0.64\,L^2$), proves $\bar m_{90}^{\mathrm{torus}}(L)\ge 0.8L=\Omega(L)$ adaptively on the torus, and proves $\bar m_{90,\mathrm{fixed}}(L)\ge 0.64\,L$ and $\bar m_{90}(L)\ge 0.8\sqrt L$ on the cylinder (and $\Omega(L)$ for row-balanced policies). Finally, we develop paired-intervention and cliff-free single-fuse influence transfer bounds, together with exact two-sided finite-replica estimators, and evaluate them across over $130{,}000$ simulated trajectories through width $128$: the exact $S_2$ law and $3\times$ gap match simulation through width $64$, width-$64$ four-fuse couplings are bounded below the $20\%$ transfer barrier (one-sided $95\%$ upper limit $16.64\%$), total single-fuse influence and Efron--Stein Fourier degree grow with $L$, and random nonadaptive inspection of even $95\%$ of all fuses is simultaneously certified below $90\%$ Bayes-optimal accuracy at widths $16$--$32$.
 \end{abstract}
 
 \section{Models, inspection problem, and main results}
@@ -77,13 +79,14 @@ In particular, adaptation saves an exact factor asymptotic to $r$, yielding a va
 Write $q=\log L$. On both $C_L$ and $T_L$:
 \begin{enumerate}
 \item \textbf{General fixed $r\ge 2$ and anisotropy adaptivity gap.} For every fixed integer $r\ge 2$ there is an explicit constant $\kappa_{\mathrm{conn},r}\ge 1$ such that $\Prob(S_r>sL^{1-2/r})\to e^{-\kappa_{\mathrm{conn},r}s^r}$ for all $s>0$ and $S_r/V_L\to 0$ in probability. For predicting $\1\{S_r<\med(S_r)\}$, any adaptive inspector reading $o(L^2)$ thresholds achieves accuracy at most $\tfrac12+o(1)$. Moreover, for every $\varepsilon\in(0,1/2)$, adaptive $(1-\varepsilon)$-accurate prediction requires at most $(\log_2(\frac{1}{1/2+\varepsilon})+o(1))L^2\le(1+o(1))L^2$ queries (never surveying horizontal fuses upfront), whereas nonadaptive $(1-\varepsilon)$-accurate prediction requires at least $(2-O_r(\varepsilon)-o(1))L^2$ queries, yielding a strict adaptivity gap of at least $2-O_r(\varepsilon)$ as $\varepsilon\to 0$.
-\item \textbf{Exact $r=2$ Kirchhoff cancellation and super-size $3\times$ adaptivity gap.} For $r=2$, $\kappa_{\mathrm{conn},2}=(\frac{8}{\pi}-1)+4(1-\frac{2}{\pi})=3$ exactly and $\med(S_2)\to\sqrt{\log 2/3}\approx 0.48068$. At adaptive budget $\lfloor\beta L^2\rfloor$ ($0\le\beta\le 1$) and nonadaptive budget $\lfloor x L^2\rfloor$ ($0\le x\le 2$), optimal accuracies for $\1\{S_2<\med(S_2)\}$ tend to $\tfrac32-2^{-f_{\mathrm{adapt}}(\beta)}$ and $\tfrac32-2^{-f_{\mathrm{fixed}}(x)}$, where
+\item \textbf{Exact $r=2$ Kirchhoff cancellation and nearly threefold adaptivity gap.} For $r=2$, $\kappa_{\mathrm{conn},2}=(\frac{8}{\pi}-1)+4(1-\frac{2}{\pi})=3$ exactly and $\med(S_2)\to\sqrt{\log 2/3}\approx 0.48068$. At adaptive budget $\lfloor\beta L^2\rfloor$ ($0\le\beta\le 1$) and nonadaptive budget $\lfloor x L^2\rfloor$ ($0\le x\le 2$), optimal accuracies for $\1\{S_2<\med(S_2)\}$ tend to $\tfrac32-2^{-f_{\mathrm{adapt}}(\beta)}$ and $\tfrac32-2^{-f_{\mathrm{fixed}}(x)}$, where
 \[
  f_{\mathrm{adapt}}(\beta)=\begin{cases}
   \dfrac{2+8/\pi}{3}\,\beta, & 0\le\beta\le\tfrac12,\\[6pt]
   1-\dfrac{4-8/\pi}{3}(1-\beta), & \tfrac12\le\beta\le 1,
  \end{cases}
- \qquad
+\]
+\[
  f_{\mathrm{fixed}}(x)=\begin{cases}
   \dfrac{8/\pi-1}{3}\,x, & 0\le x\le 1,\\[6pt]
   1-\dfrac{4-8/\pi}{3}(2-x), & 1\le x\le 2.
@@ -92,7 +95,8 @@ Write $q=\log L$. On both $C_L$ and $T_L$:
 Consequently,
 \[
  m_{90}^{\mathrm{conn},2}(L)=\Bigl(\frac{3\log_2(5/3)}{2+8/\pi}+o(1)\Bigr)L^2\approx 0.48629\,L^2,
- \qquad
+\]
+\[
  m_{90,\mathrm{fixed}}^{\mathrm{conn},2}(L)=\Bigl(1+\frac{3\log_2(5/3)-(8/\pi-1)}{4-8/\pi}+o(1)\Bigr)L^2\approx 1.45711\,L^2,
 \]
 an exact $90\%$ adaptivity gap of $2.9964\ldots>r=2$ (peaking at an exact factor of $3$ at $\beta=\tfrac12$, accuracy $\tfrac32-2^{-(1+4/\pi)/3}\approx 90.86\%$).
@@ -127,9 +131,9 @@ Let $X=(X_e)_{e\in E}$ have independent coordinates on a product space $\Omega^E
 \]
 \item \textbf{Adaptive bound.} For any adaptive randomized inspector,
 \[
- \sum_{\mathcal O}\frac{q_{\mathcal O}^2}{|\mathcal O|}\;\ge\; 2\alpha^2-\frac{1}{2|G|},
+ \sum_{\mathcal O}\frac{q_{\mathcal O}^2}{|\mathcal O|}\;\ge\; 4\alpha^2,
  \qquad\text{so}\qquad
- \bar m\;\ge\; \sqrt{\Bigl(2\alpha^2-\frac{1}{2|G|}\Bigr)\min_{\mathcal O}|\mathcal O|}.
+ \bar m\;\ge\; 2\alpha\sqrt{\min_{\mathcal O}|\mathcal O|}.
 \]
 \item \textbf{Exact sharpness.} For every finite group $G$ of order $N\ge 2$ acting freely on itself and every $\varepsilon\in(0,1/2)$, there exists an explicit $G$-invariant balanced function $Y_{\mathrm{cyc}}:[0,1]^G\to\{0,1\}$ requiring at least $(1-2\varepsilon)^2 N$ nonadaptive queries for accuracy $1-\varepsilon$, yet predictable with accuracy at least $1-\varepsilon$ using worst-case adaptive budget $O_\varepsilon(\sqrt{N})$.
 \end{enumerate}
@@ -142,16 +146,16 @@ For predicting the global breakdown median bit $Y=\1\{V_L<\med(V_L)\}$ at $90\%$
 \[
  \bar m_{90,\mathrm{fixed}}^{\mathrm{torus}}(L)\;\ge\; 0.64\,L^2,
  \qquad
- \bar m_{90}^{\mathrm{torus}}(L)\;\ge\; \sqrt{0.32\,L^2-\tfrac12}\;\approx\; 0.5657\,L.
+ \bar m_{90}^{\mathrm{torus}}(L)\;\ge\; 0.8L.
 \]
 More generally, nonadaptive prediction at error $\varepsilon$ requires at least $(1-2\varepsilon)^2 L^2$ queries.
 \item On the aligned cylinder $C_L$, using horizontal cyclic shifts together with top--bottom reflection ($|G|=2L$), every edge orbit has size $2L$ except the single central symmetry row (vertical layer $(L-1)/2$ for odd $L$, horizontal row $L/2$ for even $L$), which has size $L$. Thus
 \[
  \bar m_{90,\mathrm{fixed}}(L)\;\ge\; 0.64\,L,
  \qquad
- \frac{q_{\mathrm{mid}}^2}{L}+\sum_{\mathcal O\ne\mathrm{mid}}\frac{q_{\mathcal O}^2}{2L}\;\ge\; 0.32-\frac{1}{4L},
+ \frac{q_{\mathrm{mid}}^2}{L}+\sum_{\mathcal O\ne\mathrm{mid}}\frac{q_{\mathcal O}^2}{2L}\;\ge\; 0.64,
  \qquad
- \bar m_{90}(L)\;\ge\; \sqrt{0.32\,L-\tfrac14}.
+ \bar m_{90}(L)\;\ge\; 0.8\sqrt L.
 \]
 Any nonadaptive inspector avoiding the single central symmetry row (for instance, reading only vertical fuses on even $L$) requires $\bar m_{90,\mathrm{fixed}}(L)\ge 1.28\,L$, and any row-balanced adaptive policy ($\max_{\mathcal O} q_{\mathcal O}=O(\bar m/L)$) requires $\bar m_{90}(L)=\Omega(L)$.
 \end{itemize}
@@ -184,7 +188,7 @@ Let $Y=Y(X)\in\{0,1\}$ be any balanced target on a product space $\Omega^E$.
 
 \subsection{Relation to prior work}
 
-Breakdown voltages and crack-cluster statistics in continuous-disorder random fuse networks have been extensively investigated in statistical physics \cite{duxbury,kahng,zapperi,nukala,manzato}. Average-case adaptive pattern inspection dates to Yao \cite{yao}, and adaptivity gaps for stochastic Boolean function evaluation were analyzed by Hellerstein et al.\ \cite{sbfe}. In probability and theoretical computer science, decision-tree revealment and influence inequalities---notably OSSS \cite{osss}, Schramm--Steif \cite{schrammsteif}, and Duminil-Copin--Raoufi--Tassion \cite{drt}---connect adaptive query algorithms to sharp phase transitions and noise sensitivity, while hidden-coordinate distinguishing underlies classical query lower bounds \cite{bdk}. The present work combines sharp discrete elliptic estimates, planar duality, cut protection, and group-invariant query lower bounds directly on the non-monotone interacting fuse dynamics.
+Breakdown voltages and crack-cluster statistics in continuous-disorder random fuse networks have been extensively investigated in statistical physics \cite{duxbury,kahng,zapperi,nukala,manzato}. Average-case adaptive pattern inspection dates to Yao \cite{yao}, and adaptivity gaps for stochastic Boolean function evaluation were analyzed by Hellerstein et al.\ \cite{sbfe}. In probability and theoretical computer science, decision-tree revealment and influence inequalities---notably OSSS \cite{osss}, Schramm--Steif \cite{schrammsteif}, and Duminil-Copin--Raoufi--Tassion \cite{drt}---connect adaptive query algorithms to sharp phase transitions and noise sensitivity, while hidden-coordinate distinguishing underlies classical query lower bounds \cite{bdk}. The nonadaptive argument extends the transitive product-space clue bound of Galicza and Pete \cite{gp} to several edge orbits. The present work combines sharp discrete elliptic estimates, planar duality, cut protection, and group-invariant query lower bounds directly on the non-monotone interacting fuse dynamics.
 
 \section{Electrical estimates on the cylinder and torus}\label{sec:electrical}
 
@@ -301,6 +305,8 @@ For $|D(v)\triangle W(v)|$, insert $e$ artificially as weak (independently of $t
 
 Finally, at $v=bL/q^4$ ($p=b/q^4$), inside disjoint $20R\times 20R$ bulk squares require a centered horizontal segment of $m=\lfloor(\tfrac12-\delta)q/\log q\rfloor$ vertical fuses to have thresholds $\le p/3$ and all other fuses in its $4R$-neighborhood to exceed $u$. Since $uR^2=O(1)$, each square succeeds independently with probability at least $(p/3)^m(1-u)^{CR^2}=L^{-2+4\delta+o(1)}$, so w.h.p.\ at least one succeeds among $\Theta(L^2/R^2)$ squares; on the good event every live segment fuse carries normalized current $\ge 1/2$, forcing $J\ge m$. Conversely, the bounded-degree dual line graph has at most $CL^2 C_1^m$ connected $m$-edge dual sets, each burning only if all thresholds are $\le u$, which vanishes at $m=\lceil(\tfrac23+\delta)q/\log q\rceil$. \hfill$\square$
 
+\input{../disorder/frontiers.tex}
+
 \section{Protected fuses, crack geometry, and exact tip shielding}\label{sec:geometry}
 
 \subsection{Proof of Theorem~\ref{thm:geometry} (protected barriers and turns)}
@@ -402,42 +408,26 @@ Expand $Y-\tfrac12=\sum_{\emptyset\ne A\subseteq E}Y_A(X_A)$ in its orthogonal E
 \]
 For any nonempty $A\subseteq E$, pick one coordinate $e_0\in A$. Whenever $A\subseteq g\cdot S$ we have $g^{-1}\cdot e_0\in S$. As $g$ runs over $G$, $g^{-1}\cdot e_0$ hits each element of its orbit $\mathcal O(e_0)$ exactly $|G|/|\mathcal O(e_0)|$ times. For a randomized nonadaptive choice $Q=Q(R)$ independent of $X$, taking expectation over $R$ inside the sum yields
 \[
- \E_R\bigl[\Var(\E[Y\mid X_{Q(R)}])\bigr]
- \le \sum_{\emptyset\ne A\subseteq E}\E[Y_A^2]\,\frac{1}{|G|}\sum_{g\in G}\Prob_R(g^{-1}\cdot e_0\in Q(R))
- = \sum_{\emptyset\ne A\subseteq E}\E[Y_A^2]\,\frac{q_{\mathcal O(e_0)}}{|\mathcal O(e_0)|}
- \le \frac14\max_{\mathcal O}\frac{q_{\mathcal O}}{|\mathcal O|}.
+ \begin{aligned}\E_R\bigl[\Var(\E[Y\mid X_{Q(R)}])\bigr]
+ &\le \sum_{\emptyset\ne A\subseteq E}\E[Y_A^2]\,\frac{1}{|G|}\sum_{g\in G}\Prob_R(g^{-1}\cdot e_0\in Q(R))
+ \\ &=\sum_{\emptyset\ne A\subseteq E}\E[Y_A^2]\,\frac{q_{\mathcal O(e_0)}}{|\mathcal O(e_0)|}
+ \le \frac14\max_{\mathcal O}\frac{q_{\mathcal O}}{|\mathcal O|}.\end{aligned}
 \]
 Since optimal accuracy satisfies $\alpha\le \E|\E[Y\mid R,X_{Q(R)}]-\tfrac12|\le \sqrt{\E_R[\Var(\E[Y\mid X_{Q(R)}])]}$ by Cauchy--Schwarz, squaring gives $\max_{\mathcal O} q_{\mathcal O}/|\mathcal O|\ge 4\alpha^2$, and $\bar m=\sum_{\mathcal O}q_{\mathcal O}\ge 4\alpha^2\min_{\mathcal O}|\mathcal O|$.
 
 \paragraph{Part 2 (adaptive bound).}
-Let $h(X,R)=2\hat Y(X,R)-1\in\{-1,+1\}$ be the signed prediction of the inspector, with mean $\mu=\E[h(X,R)]$. Draw i.i.d.\ copies $(R_g)_{g\in G}$ of $R$ independent of $X$, and for each $g\in G$ set
-\[
- h_g := h(g^{-1}\cdot X,R_g), \qquad Q_g := g\cdot Q(g^{-1}\cdot X,R_g), \qquad \bar h_g := h_g-\mu.
-\]
-By $G$-invariance of $Y$ and $X$ and $\E[2Y-1]=0$, we have $\E[(2Y-1)\bar h_g]=2\alpha$ and $\E[\bar h_g^2]=1-\mu^2\le 1$.
+Randomize the inspector by an independent uniform group translation, preserving accuracy and expected orbit loads. Its coordinate revealments are now $d_e=q_{\mathcal O(e)}/|\mathcal O(e)|$. Let $h_R(X)\in\{-1,1\}$ be its prediction for a fixed combined seed, $H=\E_R h_R$, and $y=2Y-1$. Then $2\alpha=\E[y(H-\E H)]\le\sqrt{\Var H}$.
 
-For distinct $g,g'\in G$, let $X'$ be an independent copy of $X$ and form the hybrid $X^{(g)}$ agreeing with $X'$ on $Q_g$ and with $X$ outside $Q_g$. Set $\widetilde h_{g'}:=h((g')^{-1}\cdot X^{(g)},R_{g'})$ and $\widetilde Q_{g'}:=g'\cdot Q((g')^{-1}\cdot X^{(g)},R_{g'})$. Conditional on the transcript $\mathcal T_g$ of the $g$-shifted inspector (which fixes $h_g$ and $Q_g$), all coordinates in $Q_g$ are replaced by fresh $X'$ and all coordinates outside $Q_g$ were unread by $\mathcal T_g$. Thus $(X^{(g)},R_{g'})$ is independent of $\mathcal T_g$ and has the original product law. Consequently $\E[h_g\widetilde h_{g'}]=\mu^2$, so
+For two fixed seeds $r,s$, overwrite the coordinates queried by the first tree, one at a time in its original order, by independent fresh values. Conditional on each prefix, the current hybrid has product law, and at the end it is independent of the first transcript. Telescoping the covariance, bounding $|h_r|$ by one, and summing the absolute changes in $h_s$ gives
 \[
- \E[\bar h_g\bar h_{g'}] = \E[h_g h_{g'}]-\mu^2 = \E\bigl[h_g(h_{g'}-\widetilde h_{g'})\bigr].
+ |\operatorname{Cov}(h_r,h_s)|\le 2\sum_e d_e(r)\Prob(h_s(X)\ne h_s(X^{\oplus e})).
 \]
-Because $X$ and $X^{(g)}$ agree outside $Q_g$ and both runs of the $g'$-shifted inspector share seed $R_{g'}$, their transcripts coincide whenever $Q_g\cap\widetilde Q_{g'}=\emptyset$. Since $|h_g|=1$ and $|h_{g'}-\widetilde h_{g'}|\le 2$, we obtain $|\E[\bar h_g\bar h_{g'}]|\le 2\Prob(Q_g\cap\widetilde Q_{g'}\ne\emptyset)$. For each fixed $g'$, $(Q_g,\widetilde Q_{g'})$ has the same joint law as $(Q_g, g'\cdot Q(X',R'))$ with $Q(X',R')$ independent of $Q_g$. Summing by linearity of expectation over $g'\in G$ gives
-\[
- \sum_{g'\ne g}\Prob(Q_g\cap\widetilde Q_{g'}\ne\emptyset)
- \le \sum_{g'\in G}\E\bigl|Q_g\cap(g'\cdot Q(X',R'))\bigr|
- = \E\!\left[\sum_{e\in Q_g}\sum_{e'\in Q(X',R')}\sum_{g'\in G}\1\{g'\cdot e'=e\}\right]
- = \sum_{\mathcal O}\frac{|G|}{|\mathcal O|}\,q_{\mathcal O}^2,
-\]
-since each same-orbit pair has $|G|/|\mathcal O|$ elements $g'$ mapping $e'$ to $e$ and distinct-orbit pairs have none. Putting $S=\sum_{g\in G}\bar h_g$, Cauchy--Schwarz against $2Y-1$ gives
-\[
- (2\alpha|G|)^2 = \bigl(\E[(2Y-1)S]\bigr)^2 \le \E[S^2]
- \le |G| + 2|G|^2\sum_{\mathcal O}\frac{q_{\mathcal O}^2}{|\mathcal O|}.
-\]
-Dividing by $2|G|^2$ gives $\sum_{\mathcal O} q_{\mathcal O}^2/|\mathcal O|\ge 2\alpha^2-\frac{1}{2|G|}$, and $\sum_{\mathcal O} q_{\mathcal O}^2\le\bar m^2$ yields the bound on $\bar m$.
+This is the two-function decision-tree covariance argument of \cite{osss}. Conditional on all coordinates except $e$, whether tree $s$ ever requests $e$ is determined. If it does, two independent values at $e$ produce different binary labels with probability $2p(1-p)\le1/2$; otherwise the labels agree. Hence the last probability is at most $d_e(s)/2$. Average over independent seeds $r,s$: $\Var H\le\sum_e d_e^2=\sum_{\mathcal O}q_{\mathcal O}^2/|\mathcal O|$. Comparison with $4\alpha^2$ proves the claim, and $\sum_{\mathcal O}q_{\mathcal O}^2\le\bar m^2$ gives the cost bound.
 
 \paragraph{Part 3 (exact sharpness via random functional graphs).}
 Let $G$ have order $N\ge 2$ acting on itself by left multiplication. Partition $[0,1)$ into $2N$ equal subintervals to decode each $X_g\sim\mathrm{Unif}[0,1)$ into three independent variables $(U_g,b_g,W_g)\sim\mathrm{Unif}(G)\times\mathrm{Bern}(1/2)\times\mathrm{Unif}[0,1)$. Let $F(X)$ be the directed functional graph $g\mapsto f(g):=g\cdot U_g$, let $C_{\mathrm{all}}\subseteq G$ be its (nonempty) set of directed-cycle vertices, let $u^*=\arg\max_{u\in C_{\mathrm{all}}}W_u$ (unique a.s.), and define $Y_{\mathrm{cyc}}(X):=b_{u^*}$. Left multiplication by $h\in G$ maps $F(X)$ isomorphically onto $F(h\cdot X)$ while preserving $(W,b)$, so $Y_{\mathrm{cyc}}$ is $G$-invariant; conditioning on $(U,W)$ shows $\Prob(Y_{\mathrm{cyc}}=1)=1/2$. By Part 1, any nonadaptive inspector achieving accuracy $1-\varepsilon$ ($\alpha=\tfrac12-\varepsilon$) requires at least $(1-2\varepsilon)^2 N$ queries.
 
-To predict $Y_{\mathrm{cyc}}$ adaptively, sample $K$ independent uniform starts $v_1,\dots,v_K\in G$, follow each directed walk $v_j\mapsto f(v_j)\mapsto\cdots$ until hitting a previously queried vertex or closing a cycle (adding discovered cycles to $C_{\mathrm{seen}}$), abort with output $0$ if queries reach a cap $B$, and otherwise output $b_{\hat u}$ with $\hat u=\arg\max_{u\in C_{\mathrm{seen}}}W_u$.
+To predict $Y_{\mathrm{cyc}}$ adaptively, sample $K$ independent uniform starts $v_1,\dots,v_K\in G$, follow each directed walk $v_j\mapsto f(v_j)\mapsto\cdots$ until hitting a previously queried vertex or closing a cycle (adding discovered cycles to $C_{\mathrm{seen}}$), abort with output $0$ if another query would exceed the cap $B$, and otherwise output $b_{\hat u}$ with $\hat u=\arg\max_{u\in C_{\mathrm{seen}}}W_u$.
 \begin{enumerate}
 \item \emph{Query budget.} Each walk visits $T_j$ distinct newly queried vertices with $\Prob(T_j>t)\le\prod_{i=1}^t(1-i/N)\le e^{-t^2/(2N)}$ ($t\ge 0$), so $\E[T_j]\le 1+\int_0^\infty e^{-x^2/(2N)}\,dx=1+\sqrt{\pi N/2}$. Setting $B=\lceil\frac{3K}{\varepsilon}(1+\sqrt{\pi N/2})\rceil$ makes $\Prob(\sum_j T_j>B)\le\varepsilon/3$ by Markov's inequality.
 \item \emph{Lower tail of $|C_{\mathrm{all}}|$.} Counting $k$ cycle vertices, $k!$ permutations on them, and $kN^{N-k-1}$ rooted forests on $G$ rooted at those $k$ vertices (Cayley's formula) yields
@@ -487,18 +477,18 @@ All numerical trajectories solve the exact discrete Kirchhoff equations without 
 
 \subsection{Verification of the exact $S_2$ law and $3\times$ adaptivity gap}
 
-Before turning to global failure, we verify Theorem~\ref{thm:connected}(2) on $8{,}200$ trajectories of $T_L$ and $C_L$ through width $64$ (\texttt{symmetry/s2\_frontier.py}, Table~\ref{tab:s2}). On $T_L$, the observed $\mathrm{VV}/\mathrm{VH}$ split converges directly to the exact Kirchhoff fractions $(8/\pi-1)/3=51.55\%$ and $(4-8/\pi)/3=48.45\%$ ($51.83\%/48.17\%$ at $L=64$, with zero $\mathrm{HH}$ occurrences at $L=48,64$ and only $0.13\%$--$0.33\%$ finite-size occurrences at $L=16,32$), and paired comparisons on identical realizations confirm $97.3\%$--$98.0\%$ agreement between physical $S_2$ and the isolated local OR. The optimal adaptive survey (approaching $0.486\,L^2$ reads as $O(1/L)$ follow-ups vanish) matches the accuracy of the optimal nonadaptive survey using $1.457\,L^2$ reads ($3.00\times$ larger budget), whereas the optimal nonadaptive survey at the same $0.486\,L^2$ budget stays near $67\%$--$70\%$.
+Before turning to global failure, we verify Theorem~\ref{thm:connected}(2) on $8{,}200$ trajectories of $T_L$ and $C_L$ through width $64$ (\texttt{symmetry/s2\_frontier.py}, Table~\ref{tab:s2}). On $T_L$, the observed $\mathrm{VV}/\mathrm{VH}$ split at the largest width is close to the exact Kirchhoff fractions $(8/\pi-1)/3=51.55\%$ and $(4-8/\pi)/3=48.45\%$ ($51.83\%/48.17\%$ at $L=64$, with zero $\mathrm{HH}$ occurrences at $L=48,64$ and only $0.13\%$--$0.33\%$ finite-size occurrences at $L=16,32$). At finite width these scores use the limiting cutoff $\sqrt{\log2/3}$, with repeated follow-up accesses counted and no hard cap in the simulation. The optimal adaptive survey (approaching $0.486\,L^2$ reads as $O(1/L)$ follow-ups vanish) matches the accuracy of the optimal nonadaptive survey using $1.457\,L^2$ reads ($3.00\times$ larger budget), whereas the optimal nonadaptive survey at the same $0.486\,L^2$ budget stays near $67\%$--$70\%$.
 
 \begin{table}[t]
 \centering
 \caption{Verification of the exact $S_2$ connected-pair limit ($\med\to 0.48068$, $\mathrm{VV}\to 51.55\%$) and $3\times$ adaptivity gap on $T_L$ (\texttt{symmetry/s2\_frontier.py}).}\label{tab:s2}
-\begin{tabular}{rrrrrrrr}\toprule
+\resizebox{\linewidth}{!}{\begin{tabular}{rrrrrrrr}\toprule
 $L$ & $N$ & $\med(S_2)$ & $\mathrm{VV}$ share & $\mathrm{VH}$ share & Adapt.\ (reads/$L^2$) & Fixed ($0.486 L^2$) & Fixed ($1.457 L^2$) \\ \midrule
 16 & 1,500 & 0.5141 & 52.40\% & 47.47\% & 88.1\% (0.598) & 69.5\% & 88.1\% \\
 32 & 1,200 & 0.5028 & 53.08\% & 46.58\% & 90.5\% (0.532) & 68.5\% & 91.4\% \\
 48 &   800 & 0.5036 & 52.38\% & 47.62\% & 89.9\% (0.521) & 68.2\% & 88.8\% \\
 64 &   600 & 0.4985 & 51.83\% & 48.17\% & 88.2\% (0.508) & 66.7\% & 88.2\% \\ \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Fixed-size initiation agreement through width 128}
@@ -508,14 +498,14 @@ By Theorem~\ref{thm:connected}(1), any fixed $r$ whose median bit $\1\{S_r<\med(
 \begin{table}[t]
 \centering
 \caption{Agreement between first size-16 connected crack ($S_{16}$) and global failure ($V_L$) median bits.}\label{tab:s16}
-\begin{tabular}{rrlrrrr}\toprule
+\resizebox{\linewidth}{!}{\begin{tabular}{rrlrrrr}\toprule
 Width & Specimens & Cohort & Agreement & $95\%$ interval & $S_{16}=V_L$ & $\med(S_{16}/V_L)$ \\ \midrule
 64  & 1,200 & Full confirmation & 65.7\%  & 60.5\%--69.7\% & 17.7\%$^*$ & --- \\
 80  &   800 & Initial larger-width & 62.5\%  & 55.7\%--70.0\% & 14.6\% & 0.898 \\
 96  &   800 & Initial larger-width & 63.2\%  & 55.9\%--69.4\% & 10.8\% & 0.872 \\
 128 &   400 & Initial larger-width & 59.5\%  & 49.5\%--68.1\% &  5.8\% & 0.854 \\
 128 & 1,600 & Fresh confirmation   & 59.25\% & 55.8\%--63.0\% &  5.6\% & 0.858 \\ \bottomrule
-\end{tabular}
+\end{tabular}}
 \par\smallskip{\footnotesize $^*$On the 600 held-out confirmation specimens at width 64, 106 reached size 16 at failure ($17.7\%$).}
 \end{table}
 
@@ -526,7 +516,7 @@ To test Theorem~\ref{thm:transfer}(1)--(2), we first compared three four-fuse pa
 \begin{table}[t]
 \centering
 \caption{Matched $4\times 4$-tile geometry factorial ($1{,}000$ panels per width; $95\%$ simultaneous intervals for motif effects).}\label{tab:geom}
-\begin{tabular}{rlrrrrr}\toprule
+\resizebox{\linewidth}{!}{\begin{tabular}{rlrrrrr}\toprule
 Width & Pattern & Motif flips ($95\%$ sim.) & To weak / strong & Shell flips & Joint & Interaction \\ \midrule
 32 & Straight     & 16.95\% (12.64--21.86\%) & 11.05\% / 5.90\% & 12.65\% & 19.25\% & 5.18\% \\
 32 & Jog          & 10.20\% (7.29--14.61\%)  &  6.00\% / 4.20\% & 11.50\% & 14.30\% & 3.70\% \\
@@ -534,36 +524,36 @@ Width & Pattern & Motif flips ($95\%$ sim.) & To weak / strong & Shell flips & J
 64 & Straight     & 10.95\% (7.32--15.47\%)  &  6.85\% / 4.10\% &  5.25\% & 12.35\% & 1.93\% \\
 64 & Jog          &  6.20\% (3.80--10.44\%)  &  3.35\% / 2.85\% &  7.00\% &  8.90\% & 2.15\% \\
 64 & Disconnected &  6.35\% (3.79--9.74\%)   &  3.80\% / 2.55\% &  7.55\% &  9.15\% & 2.38\% \\ \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Weakening the jog produced $6.75$ percentage points fewer flips than the straight run at width $32$ (simultaneous CI $-12.18$ to $-0.91$ pp) and $-4.75$ pp at width $64$ ($-9.77$ to $+0.59$ pp), while jog minus disconnected was essentially null ($-0.35$ pp at $L=32$, $-0.15$ pp at $L=64$). Inspecting the continuous peak voltages confirms the physical mechanism: at width $64$, the correlation between motif voltage shifts across the two shells drops from $0.705$ for the straight run to $0.419$ for the jog and $0.345$ for the disconnected control, because a horizontal fuse carries zero pristine current and leaves a $3$-vertical defect strongly controlled by its immediate shell. Moreover, roughly $37\%$--$46\%$ of all motif flips go in the \emph{hardening} direction (weakening fuses raises $V_L$ above its median), echoing Theorem~\ref{thm:shield}.
 
-In a separate prespecified confirmation at width $64$ using every-row four-vertical runs ($1{,}200$ new independent exteriors, $k=8$ independent fills per arm, $19{,}200$ trajectories, \texttt{geometry/oracle-64.csv}), the lower and upper estimators of Theorem~\ref{thm:transfer}(2) tightly bracketed the optimal coupling disagreement at $\bar D_8=12.34\%$ and $\bar U_8=12.72\%$ (unbiased independent-pair disagreement $12.26\%$). Normalizing $U_8$ by its deterministic maximum $1.5$, maximizing over the $99\%$ independent calibration median band ($n=1{,}960$, $[12.0138,12.1917]$; worst-band mean $13.30\%$), and inverting the binomial-KL upper bound at one-sided error $0.04$ yields a prespecified \textbf{one-sided $95\%$ upper confidence limit of $16.64\%$}---decisively below the $20\%$ threshold required by Theorem~\ref{thm:transfer}(1) for a positive query lower bound. Specimen-level inspection explains why optimal coupling gains under $0.5$ pp over independent pairing: $84.67\%$ of exteriors yield identical labels across all $16$ fills, and on $87.5\%$ of the remaining mixed exteriors the weak arm is already deterministic ($q_1\in\{0,1\}$, median within-exterior $\mathrm{std}(V_{64})=0.00056$ vs.\ $1.188$ across exteriors), where independent pairing already attains $d^*$.
+In a separate prespecified confirmation at width $64$ using every-row four-vertical runs ($1{,}200$ new independent exteriors, $k=8$ independent fills per arm, $19{,}200$ trajectories, \texttt{geometry/oracle-64.csv}), the sample means of the lower and upper estimators of Theorem~\ref{thm:transfer}(2) were $\bar D_8=12.34\%$ and $\bar U_8=12.72\%$ (unbiased independent-pair disagreement $12.26\%$). Normalizing $U_8$ by its deterministic maximum $1.5$, maximizing over the $99\%$ independent calibration median band ($n=1{,}960$, $[12.0138,12.1917]$; worst-band mean $13.30\%$), and inverting the binomial-KL upper bound at one-sided error $0.04$ yields a prespecified \textbf{one-sided $95\%$ upper confidence limit of $16.64\%$}---decisively below the $20\%$ threshold required by Theorem~\ref{thm:transfer}(1) for a positive query lower bound. On $84.67\%$ of sampled exteriors all 16 observed labels agreed. Among exteriors with mixed labels, $87.5\%$ had identical weak-arm labels across its eight draws. Arm probabilities and the optimal improvement at an individual exterior remain uncertain.
 
 \subsection{Two-orbit toroidal influence, growing Fourier degree, and noise sensitivity}
 
-Because four-fuse interventions drop below $20\%$ at width $64$, we next evaluated the cliff-free single-fuse influence bound of Theorem~\ref{thm:transfer}(3) alongside Theorem~\ref{thm:symmetry} and random nonadaptive noise sensitivity across $39{,}800$ trajectories on both $T_L$ and $C_L$ at widths $16,24,32$ (\texttt{symmetry/}). On $T_L$, exact $2$D translation invariance reduces all $2L^2$ edges to just two orbits (vertical and horizontal). Table~\ref{tab:torus} compares the $95\%$ simultaneous influence-certified adaptive lower bounds ($\lceil 0.40/\max(\mathrm{UCI}_v,\mathrm{UCI}_h)\rceil$) against the exact analytical symmetry bounds of Corollary~\ref{cor:global}.
+Because four-fuse interventions drop below $20\%$ at width $64$, we next evaluated the cliff-free single-fuse influence bound of Theorem~\ref{thm:transfer}(3) alongside Theorem~\ref{thm:symmetry} and random nonadaptive noise sensitivity across $39{,}800$ trajectories on both $T_L$ and $C_L$ at widths $16,24,32$ (\texttt{symmetry/}). On $T_L$, exact $2$D translation invariance reduces all $2L^2$ edges to just two orbits (vertical and horizontal). Table~\ref{tab:torus} compares the $95\%$ simultaneous influence-certified adaptive lower bounds ($\lceil 0.40/\max(\mathrm{UCI}_v,\mathrm{UCI}_h)\rceil$) against the hard-cap symmetry lower bounds of Corollary~\ref{cor:global}.
 
 \begin{table}[t]
 \centering
 \caption{Bi-periodic torus two-orbit single-fuse influence, growing total influence and Efron--Stein degree, and finite-width vs.\ exact analytical query lower bounds ($95\%$ simultaneous coverage over six orbit-width endpoints).}\label{tab:torus}
-\begin{tabular}{rrrrrrrrr}\toprule
-$L$ & $\med(V_L)$ & $\Inf_v$ ($95\%$ sim.) & $\Inf_h$ ($95\%$ sim.) & $I(Y)$ & $\E[\deg(V_L)]$ & Cert.\ $\bar m_{90}$ & Exact $\bar m_{90}$ & Exact fixed \\ \midrule
-16 & 4.741 & 3.75\% (2.56--5.65\%) & 2.00\% (0.87--3.07\%) & 14.7 & 16.6 & $\ge 8$  & $\ge 10$ & $\ge 164$ \\
-24 & 6.076 & 1.75\% (0.74--3.98\%) & 1.58\% (0.69--3.24\%) & 19.2 & 21.4 & $\ge 11$ & $\ge 14$ & $\ge 369$ \\
-32 & 7.233 & 2.62\% (0.55--4.68\%) & 0.63\% (0.03--2.48\%) & 33.3 & 26.4 & $\ge 9$  & $\ge 19$ & $\ge 656$ \\ \bottomrule
-\end{tabular}
+\resizebox{\linewidth}{!}{\begin{tabular}{rrrrrrrrr}\toprule
+$L$ & $\med(V_L)$ & $\Inf_v$ ($95\%$ sim.) & $\Inf_h$ ($95\%$ sim.) & $I(Y)$ & $\E[\deg(V_L)]$ & Cert.\ $m_{90}$ & Sym.\ $m_{90}$ & Sym.\ fixed \\ \midrule
+16 & 4.741 & 3.75\% (2.56--5.65\%) & 2.00\% (0.87--3.07\%) & 14.7 & 16.6 & $\ge 8$  & $\ge 13$ & $\ge 164$ \\
+24 & 6.076 & 1.75\% (0.74--3.98\%) & 1.58\% (0.69--3.24\%) & 19.2 & 21.4 & $\ge 11$ & $\ge 20$ & $\ge 369$ \\
+32 & 7.233 & 2.62\% (0.55--4.68\%) & 0.63\% (0.03--2.48\%) & 33.3 & 26.4 & $\ge 9$  & $\ge 26$ & $\ge 656$ \\ \bottomrule
+\end{tabular}}
 \end{table}
 
-Toroidal medians ($4.741, 6.076, 7.233$) agree with cylindrical medians ($4.671, 6.063, 7.257$) within $0.2\%$--$1.5\%$. On both geometries, total binary influence $I(Y)=\sum_e\Inf_e(Y)$ and the Efron--Stein average ANOVA degree $\E[\deg(V_L)]=\tfrac12\sum_e\E[(V_L-V_L^{\oplus e})^2]/\Var(V_L)$ grow roughly linearly with $L$ (torus $\E[\deg(V_L)]$: $16.6\to 21.4\to 26.4$; cylinder $I(Y)$: $14.4\to 19.1\to 22.9$). Consequently $\max_e\Inf_e(Y)\sim I(Y)/L^2\sim 1/L$, aligning the hybrid-copy influence scale with the exact $\Omega(L)$ toroidal symmetry bound.
+Toroidal medians ($4.741, 6.076, 7.233$) agree with cylindrical medians ($4.671, 6.063, 7.257$) within $0.2\%$--$1.5\%$. On both geometries, total binary influence $I(Y)=\sum_e\Inf_e(Y)$ and the Efron--Stein average ANOVA degree $\E[\deg(V_L)]=\tfrac12\sum_e\E[(V_L-V_L^{\oplus e})^2]/\Var(V_L)$ grow roughly linearly with $L$ (torus $\E[\deg(V_L)]$: $16.6\to 21.4\to 26.4$; cylinder $I(Y)$: $14.4\to 19.1\to 22.9$). These three widths do not determine an asymptotic influence exponent.
 
 Finally, on $C_L$ ($1{,}200$, $600$, and $400$ independent panels at $L=16,24,32$), keeping each fuse independently with probability $\rho\in\{0.50,0.80,0.90,0.95\}$ and resampling the rest measures the conditional replica disagreement $d_\rho=2\E[p_S(1-p_S)]$, which certifies an exact upper bound $\Acc_{\mathrm{Bayes}}(\rho)\le\tfrac12(1+\sqrt{(1-2d_\rho)_+})$ on the Bayes-optimal accuracy of any predictor given random nonadaptive reads of density $\rho$ (Table~\ref{tab:noise}). Even observing \textbf{$95\%$ of all fuses uniformly at random} is simultaneously certified below $90\%$ accuracy at all three widths (ceilings $88.4\%, 85.4\%, 87.1\%$), and observing $50\%$ leaves near-zero correlation ($\mathrm{corr}(V)=0.066$--$0.143$). Moreover, resampling the right half of columns flips the cylinder median bit $44.2\%$--$45.6\%$ of the time ($\mathrm{corr}(V)=0.088$--$0.147$), far more strongly than resampling the top half of rows ($37.8\%$--$42.8\%$, $\mathrm{corr}(V)=0.244$--$0.349$), reflecting the geometric necessity that every disconnecting crack winds across all $L$ columns.
 
 \begin{table}[t]
 \centering
 \caption{Cylinder noise sensitivity and certified $95\%$ simultaneous Bayes-optimal accuracy ceilings for random nonadaptive inspection at density $\rho$ (12 endpoints across $L=16,24,32$).}\label{tab:noise}
-\begin{tabular}{rrrrrr}\toprule
+\resizebox{\linewidth}{!}{\begin{tabular}{rrrrrr}\toprule
 Width & Kept share $\rho$ & Disagreement $d_\rho$ & $95\%$ sim.\ interval & Certified Bayes ceiling & $\mathrm{corr}(V_0,V_\rho)$ \\ \midrule
 16 & 50\% & 47.83\% & 43.29\%--53.06\% & $\le 68.31\%$ & 0.081 \\
 16 & 80\% & 40.92\% & 36.08\%--45.87\% & $\le 76.38\%$ & 0.242 \\
@@ -577,12 +567,12 @@ Width & Kept share $\rho$ & Disagreement $d_\rho$ & $95\%$ sim.\ interval & Cert
 32 & 80\% & 41.25\% & 33.27\%--50.06\% & $\le 78.92\%$ & 0.226 \\
 32 & 90\% & 36.75\% & 29.48\%--45.75\% & $\le 82.03\%$ & 0.430 \\
 32 & 95\% & 31.00\% & 22.52\%--38.78\% & $\le 87.07\%$ & 0.551 \\ \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Open problems}\label{sec:open}
 
-Together, Theorems~\ref{thm:straight}--\ref{thm:transfer} settle the exact adaptive and nonadaptive inspection frontiers for straight-crack initiation and size-$2$ connected-pair initiation (including the exact Kirchhoff cancellation $\kappa_{\mathrm{conn},2}=3$ and super-size $3\times$ adaptivity gap), prove a strict factor $\ge 2$ anisotropy adaptivity gap for every fixed-$r$ connected initiation $S_r$, establish $\Omega(\log L/\log\log L)$ transverse excursions and $\Omega(L)$ horizontal fuses in every disconnecting crack, settle nonadaptive global-failure inspection at area order $\Theta(L^2)$ on the bi-periodic torus, and establish the first unconditional $\Omega(L)$ (torus) and $\Omega(\sqrt L)$ (cylinder) adaptive lower bounds for global electrical failure while proving that symmetry alone cannot go further. Three central mathematical questions remain open:
+Together, Theorems~\ref{thm:straight}--\ref{thm:transfer} settle the exact adaptive and nonadaptive inspection frontiers for straight-crack initiation and size-$2$ connected-pair initiation (including the exact Kirchhoff cancellation $\kappa_{\mathrm{conn},2}=3$ and nearly threefold adaptivity gap), prove a limiting factor of at least two as the target error tends to zero for each fixed-$r$ connected initiation $S_r$, establish $\Omega(\log L/\log\log L)$ transverse excursions and $\Omega(L)$ horizontal fuses in every disconnecting crack, settle nonadaptive global-failure inspection at area order $\Theta(L^2)$ on the bi-periodic torus, and establish unconditional $\Omega(L)$ (torus) and $\Omega(\sqrt L)$ (cylinder) adaptive lower bounds for global electrical failure while proving that symmetry alone cannot go further. Three central mathematical questions remain open:
 
 \begin{enumerate}
 \item \textbf{Adaptive global-failure complexity between $\Omega(L)$ and $O(L^2)$.} On $T_L$, Theorem~\ref{thm:symmetry} proves $\bar m_{90}^{\mathrm{torus}}(L)=\Omega(L)$ and shows that breaking $\Omega(L)$ requires exploiting dynamical properties of the fuse network beyond translation invariance (ruling out long-range pointer-chasing). Does predicting $V_L<\med(V_L)$ require $\Theta(L^2)$ adaptive readings, or does a subquadratic adaptive policy exist?
@@ -591,6 +581,7 @@ Together, Theorems~\ref{thm:straight}--\ref{thm:transfer} settle the exact adapt
 \end{enumerate}
 
 \begin{thebibliography}{14}
+\bibitem{gp} P. Galicza and G. Pete, Sparse reconstruction in spin systems I: iid spins, \href{https://arxiv.org/abs/2010.10483}{arXiv:2010.10483}.
 \bibitem{bdk} S. Ben-David and R. Kothari, Randomized query complexity of sabotaged and composed functions, \emph{ICALP} (2016), \href{https://arxiv.org/abs/1605.09071}{arXiv:1605.09071}.
 \bibitem{davis} T. A. Davis and W. W. Hager, Dynamic supernodes in sparse Cholesky update/downdate and triangular solves, \emph{ACM Trans.\ Math.\ Softw.} 35 (2009), no.\ 4, Article 26.
 \bibitem{drt} H. Duminil-Copin, A. Raoufi and V. Tassion, Sharp phase transition for the random-cluster and Potts models via decision trees, \emph{Ann.\ of Math.} 189 (2019), 75--99.

@@ -33,7 +33,7 @@
 <line class="axis" x1="404.5" y1="328" x2="404.5" y2="333"/>
 <text class="tick" x="404.5" y="348" text-anchor="middle">95%</text>
 <text class="axis-label" x="262.0" y="376" text-anchor="middle">Randomly inspected fuse share (nonadaptive)</text>
-<text class="axis-label" x="20" y="188.0" text-anchor="middle" transform="rotate(-90,20,188.0)">Bayes accuracy (point + 95% ceiling)</text>
+<text class="axis-label" x="20" y="188.0" text-anchor="middle" transform="rotate(-90,20,188.0)">Bayes upper bound (estimate + 95% limit)</text>
 <line x1="104.5" y1="264.6" x2="104.5" y2="216.5" stroke="#14796f" stroke-width="1.8"/>
 <line x1="100.5" y1="216.5" x2="108.5" y2="216.5" stroke="#14796f" stroke-width="1.8"/>
 <circle cx="104.5" cy="264.6" r="4.2" fill="#14796f"/>
@@ -107,10 +107,10 @@
 <polygon points="578.0,201.0 573.6,209.4 582.4,209.4" fill="#b64f25"/>
 <polygon points="732.0,165.5 727.6,173.9 736.4,173.9" fill="#b64f25"/>
 <polygon points="886.0,129.1 881.6,137.5 890.4,137.5" fill="#b64f25"/>
-<polyline fill="none" stroke="#163141" stroke-width="2.0" points="578.0,254.3 732.0,224.8 886.0,188.0"/>
-<polygon points="578.0,249.5 582.8,254.3 578.0,259.1 573.2,254.3" fill="#163141"/>
-<polygon points="732.0,220.0 736.8,224.8 732.0,229.6 727.2,224.8" fill="#163141"/>
-<polygon points="886.0,183.2 890.8,188.0 886.0,192.8 881.2,188.0" fill="#163141"/>
+<polyline fill="none" stroke="#163141" stroke-width="2.0" points="578.0,232.2 732.0,180.6 886.0,136.4"/>
+<polygon points="578.0,227.4 582.8,232.2 578.0,237.0 573.2,232.2" fill="#163141"/>
+<polygon points="732.0,175.8 736.8,180.6 732.0,185.4 727.2,180.6" fill="#163141"/>
+<polygon points="886.0,131.6 890.8,136.4 886.0,141.2 881.2,136.4" fill="#163141"/>
 <line x1="558" y1="62" x2="580" y2="62" stroke="#14796f" stroke-width="2"/>
 <text class="legend" x="586" y="66">Total influence I(Y), torus</text>
 <line x1="558" y1="81" x2="580" y2="81" stroke="#734d97" stroke-width="2" stroke-dasharray="6,3"/>
@@ -118,5 +118,5 @@
 <line x1="558" y1="100" x2="580" y2="100" stroke="#b64f25" stroke-width="2" stroke-dasharray="2,3"/>
 <text class="legend" x="586" y="104">Efron-Stein E[deg(V_L)], torus</text>
 <line x1="558" y1="119" x2="580" y2="119" stroke="#163141" stroke-width="2"/>
-<text class="legend" x="586" y="123">Exact adaptive m_90 (torus)</text>
+<text class="legend" x="586" y="123">Adaptive lower bound (torus)</text>
 </svg>

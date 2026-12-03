@@ -56,7 +56,7 @@ def render_svg(c_noise, t_inf, c_inf, out_path):
         parts.append(f'<line class="axis" x1="{xx:.1f}" y1="{ax0["y0"]+ax0["h"]}" x2="{xx:.1f}" y2="{ax0["y0"]+ax0["h"]+5}"/>')
         parts.append(f'<text class="tick" x="{xx:.1f}" y="{ax0["y0"]+ax0["h"]+20}" text-anchor="middle">{lab}</text>')
     parts.append(f'<text class="axis-label" x="{ax0["x0"]+ax0["w"]/2:.1f}" y="376" text-anchor="middle">Randomly inspected fuse share (nonadaptive)</text>')
-    parts.append(f'<text class="axis-label" x="20" y="{ax0["y0"]+ax0["h"]/2:.1f}" text-anchor="middle" transform="rotate(-90,20,{ax0["y0"]+ax0["h"]/2:.1f})">Bayes accuracy (point + 95% ceiling)</text>')
+    parts.append(f'<text class="axis-label" x="20" y="{ax0["y0"]+ax0["h"]/2:.1f}" text-anchor="middle" transform="rotate(-90,20,{ax0["y0"]+ax0["h"]/2:.1f})">Bayes upper bound (estimate + 95% limit)</text>')
 
     stylesA = ((16, -15, "#14796f", "circle"), (24, 0, "#b64f25", "square"), (32, 15, "#734d97", "tri"))
     for L, dx, col, shape in stylesA:
@@ -118,7 +118,7 @@ def render_svg(c_noise, t_inf, c_inf, out_path):
         ("Total influence I(Y), torus", [float(v) for v in t_inf["total_inf"]], "#14796f", "", "circle"),
         ("Total influence I(Y), cylinder", [float(v) for v in c_inf["total_inf"]], "#734d97", "6,3", "square"),
         ("Efron-Stein E[deg(V_L)], torus", [float(v) for v in t_inf["efron_stein_deg"]], "#b64f25", "2,3", "tri"),
-        ("Exact adaptive m_90 (torus)", [float(v) for v in t_inf["exact_m90_symmetry"]], "#163141", "", "diamond"),
+        ("Adaptive lower bound (torus)", [float(v) for v in t_inf["exact_m90_symmetry"]], "#163141", "", "diamond"),
     ]
     for label, vals, col, dash, shape in series:
         pts = " ".join(f"{xB(w):.1f},{yB(v):.1f}" for w, v in zip(widths, vals))
@@ -173,7 +173,7 @@ def plot():
                     fmt=marker, color=color, capsize=3.2, lw=1.5, ms=5.5, label=f"Width {L}")
     ax.set(xticks=x, xticklabels=["50%", "80%", "90%", "95%"], ylim=(0.50, 0.96),
            xlabel="Randomly inspected fuse share (nonadaptive)",
-           ylabel="Bayes accuracy (point + 95% ceiling)",
+           ylabel="Bayes upper bound (estimate + 95% limit)",
            title="Noise sensitivity of global failure (cylinder)")
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.legend(loc="lower right", frameon=False, fontsize=9)
@@ -182,7 +182,7 @@ def plot():
     ax.plot(widths, t_inf["total_inf"], "o-", color="#14796f", lw=1.8, ms=6, label="Total influence I(Y), torus")
     ax.plot(widths, c_inf["total_inf"], "s--", color="#734d97", lw=1.6, ms=5.5, label="Total influence I(Y), cylinder")
     ax.plot(widths, t_inf["efron_stein_deg"], "^:", color="#b64f25", lw=1.6, ms=5.5, label="Efron-Stein E[deg(V_L)], torus")
-    ax.plot(widths, t_inf["exact_m90_symmetry"], "d-", color="#163141", lw=1.5, ms=5, label="Exact adaptive m_90 (torus)")
+    ax.plot(widths, t_inf["exact_m90_symmetry"], "d-", color="#163141", lw=1.5, ms=5, label="Adaptive lower bound (torus)")
     ax.set(xticks=[16, 24, 32], ylim=(0, 38), xlabel="Mesh width L",
            ylabel="Total influence / degree / queries", title="Growing total influence and adaptive bound")
     ax.legend(loc="upper left", frameon=False, fontsize=8.8)
