@@ -6,9 +6,13 @@ How many fuse strengths must an inspector measure to predict when a crack will f
 
 ## Main result
 
-To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive budget is asymptotic to $\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $r^2\log(r+1)=o(\log L)$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
+To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive budget is asymptotic to $\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $2\le r\le c_*\sqrt{\log L}$ for some absolute $c_*>0$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
 
 For the first *connected* crack $S_r$ of any fixed size $r\ge 2$, allowing turns and branches, the manuscript proves an exact Poisson limit law $\mathbb{P}(S_r>sL^{1-2/r})\to e^{-\kappa_{\mathrm{conn},r}s^r}$, an area-order cost $\Theta_r(L^2)$, and a strict anisotropy adaptivity gap of at least $2$ at high accuracy for every fixed $r\ge 2$ (driven by zero pristine horizontal current). For $r=2$, an exact Kirchhoff cancellation gives $\kappa_{\mathrm{conn},2}=(\tfrac{8}{\pi}-1)+4(1-\tfrac{2}{\pi})=3$ and closed-form $90\%$ budgets of $0.4863\,L^2$ (adaptive) versus $1.4571\,L^2$ (nonadaptive)—a $2.9964\times$ adaptivity gap exceeding $r=2$. Whether a vanishing fraction of adaptive measurements suffices to predict **global electrical failure** remains open between $\Omega(L)$ and $O(L^2)$ on the torus.
+
+## How large are cracks before breakdown?
+
+At voltage $dL/(\ln L)^4$, for sufficiently small fixed $d>0$, the longest straight crack and the largest connected cluster of burned fuses both have size $(4/7+o_{\mathbb P}(1))\ln L/\ln\ln L$. The network still conducts at this voltage. The proof sharpens the previous interval from $1/2$ to $2/3$ to a single coefficient. It also gives the median voltage for straight cracks up to constant factors over a wider range of lengths. For the straight-crack inspection problem above, allowing early stopping reduces the optimal mean cost at 90% accuracy from a hard cap of $0.737L^2/r$ to $0.577L^2/r$, to leading order. [Results, assumptions and numerical checks](growing/README.md)
 
 ## When the optimal survey changes
 

@@ -1,0 +1,106 @@
+\subsection{Energy of a group of deletions and the growing-window range}\label{sec:growing}
+
+Work on the aligned cylinder with the pristine field normalized to one. Write $j^0$ for its current (one on verticals and zero on horizontals, with consistent orientations). On deleting $F$, write $j_F$ for the current extended by zero to $F$. It is the orthogonal projection of $j^0$ onto the space of flows vanishing on $F$ and satisfying Kirchhoff's law at every interior vertex. Indeed $j_F-j^0$ on live edges is a gradient with zero change of the prescribed bus potentials, orthogonal by summation by parts to each such flow. Put $D(F)=\|j_F-j^0\|_2^2$.
+
+\begin{lemma}[Energy bound for arbitrary sparse damage]\label{lem:sparse-energy}
+There are absolute $c_0,C>0$ such that every set of $k\le c_0L$ deleted edges satisfies $D(F)\le Ck^2$. The same estimate holds on the twisted torus. For every nested sequence inserting one deletion at a time, the sum of squares of the currents on the edges just before their removal is at most $D(F_{\rm final})$.
+\end{lemma}
+\begin{proof}
+Use the dual square lattice (the $L$-row strip, periodic horizontally, for the cylinder). Differences of a stream function across dual edges give a divergence-free primal flow when rotated with consistent signs. The pristine stream function is the horizontal coordinate $x$ on the cover. Seek a replacement with period increment $L$ horizontally (and increment zero vertically on the torus), constant across deleted dual edges.
+
+Mark both endpoints of every deleted dual edge, counting multiplicities. Call a dual vertex bad if, for some integer $1\le s\le2k$, its graph ball of radius $s$ contains at least $s/4$ marks. There are $O(k^2)$ bad vertices. To see this, on the finite graph choose one witnessing ball per bad vertex and greedily retain disjoint balls in decreasing order of radius. Every center is in a threefold enlargement of a retained ball. Their radii sum to at most $8k$ by disjointness and the $2k$ marks, and balls have at most $C s^2$ vertices. For small enough $c_0$ there are good vertices.
+
+On the lifted lattice give deleted edges length zero and other edges length one, and denote the resulting pseudodistance by $d_F$. Any path from a good vertex $a$ to $z$ has cost at least $|x(a)-x(z)|/2$. It suffices to consider simple paths, erasing loops in the cover. Let $m$ be the ordinary edge length. For $m\le2k$ the ball test at $a$ bounds the number of deleted edges by $m/4$: the path is short enough to project injectively, and each such edge has an endpoint in the ball. For $2k<m<\lfloor L/3\rfloor$, at most $k$ edges are deleted. For longer paths partition into pieces of length at most $\lfloor L/3\rfloor$. Each piece projects without repeating an edge and uses at most $k$ deleted edges, so at most $k\lceil m/\lfloor L/3\rfloor\rceil\le m/2$ edges are deleted for sufficiently small $c_0$. In every case $|x(a)-x(z)|\le m$. The case $k=0$ is immediate.
+
+Use the McShane--Whitney extension formula and set $\phi(z)=\inf_{a\text{ good lift}}(x(a)+2d_F(a,z))$. This is finite, equals $x$ on good vertices, has the required period increments by translation of lifts, and is $2$-Lipschitz in $d_F$. Its rotated differences therefore give an admissible flow, of magnitude at most two and equal to $j^0$ except on edges incident to bad vertices. Its squared distance from $j^0$ is at most $Ck^2$. Orthogonal projection gives the first claim. For the second, nested projections give $D(F+e)-D(F)=\|j_{F+e}-j_F\|_2^2\ge |j_F(e)|^2$. Telescope.
+\end{proof}
+
+\begin{lemma}[Straight slit and its success volume]\label{lem:slit-volume}
+Uniformly in the cylinder row, for a straight slit $F_m$ of $m\le c_0L$ consecutive vertical fuses, $D(F_m)\asymp m^2$. With $m\le c_0 L/2$, the adjacent tip current is of order $\sqrt{m+1}$. For $2\le r\le c_0 L/2$, the isolated success volume $K_h$ of a window of $r$ fuses satisfies $(c\sqrt r)^r\le K_h\le(C\sqrt r)^r$ for absolute positive constants.
+\end{lemma}
+\begin{proof}
+Along the deleted slit the dual stream increments of the difference flow $j_{F_m}-j^0$ equal minus one in the positive horizontal direction. For $a=1,\ldots,\lfloor m/2\rfloor$ take the dual arc from $x_0-a$ to $x_0+a$ on the slit, detouring $a$ rows up, $2a$ edges across and $a$ rows back. Choose an integral midpoint $x_0$ and the side with enough room, also in bus-adjacent rows. Each arc and the intervening slit segment bound a contractible rectangle. Kirchhoff's law at its interior primal vertices gives the same signed increment $-2a$ along the arc. The arcs are edge-disjoint. Cauchy--Schwarz charges at least $(2a)^2/(4a)=a$ squared flow to each. Summing, and using the deleted edges themselves for small $m$, gives $D(F_m)\ge c m^2$. Lemma~\ref{lem:sparse-energy} gives the upper bound.
+
+Write $b_j$ for the live current one step beyond a $j$-edge slit, with $b_0=1$. Translating to keep the tip fixed and using same-row positivity shows $b_j$ is nondecreasing. At each extension the tip current can be rerouted along the other three sides of the pristine-side square (two edges suffice at a bus). This gives a feasible flow at squared distance at most $4b_j^2$ from the preceding projection. By nested projection, $D(F_m)\le4\sum_{j<m}b_j^2\le4m b_{m-1}^2$, hence $b_j\ge c\sqrt{j+1}$. Conversely $m b_m^2\le\sum_{j=m}^{2m-1} b_j^2\le D(F_{2m})\le C m^2$. Taylor and Sweitzer previously proved the square-root tip law on the infinite square lattice \cite{ts}; this argument is uniform in the row of the finite cylinder. By monotone row closure, strengths in the box $0<t_i<b_{i-1}$, numbered from one end, ensure isolated success at field one, whatever eligible edges go first. Its volume is at least $c^r\sqrt{r!}\ge(c'\sqrt r)^r$. Conversely, any successful isolated ordering has $\sum_i t_i^2\le D(F_r)\le Cr^2$ by Lemma~\ref{lem:sparse-energy}. The volume of the $r$-ball of this radius is at most $(C'\sqrt r)^r$ by the factorial bound on the unit-ball volume.
+\end{proof}
+
+\begin{theorem}[Longer windows, voltage and expected budgets]\label{thm:growing}
+There is an absolute $c_*>0$ such that for every $2\le r\le c_*\sqrt{\log L}$, both hard-cap frontiers in Theorem~\ref{thm:straight} hold and
+\[
+ \med(T_r)\asymp L^{1-2/r}/\sqrt r.
+\]
+For every fixed $1/2<a<1$, the minimum expected number of original threshold queries at accuracy $a$ is
+\[
+ \left(\frac{a-1/2}{\log 2}+o(1)\right)\frac{L^2}{r}
+ \quad\text{adaptively},\qquad
+ \left(-\log_2(3/2-a)+o(1)\right)L^2
+ \quad\text{nonadaptively}.
+\]
+The constants in the voltage comparison are independent of $r,L$. Here $\log$ denotes the natural logarithm.
+\end{theorem}
+\begin{proof}
+Use $q=\log L$, $n=L^2$, $K_*$ the middle-row volume and $p=(\lambda/(nK_*))^{1/r}$ with $\lambda$ in a fixed compact subinterval of $(0,\infty)$. Thus $p\asymp e^{-2q/r}/\sqrt r$. Set $k=10r$, $u=Arp$ and $R=\lceil q^5\rceil$. Group weak edges ($t_e\le u$) within distance $4R$, as in the preceding proof. The probability of a group of size at least $k$ is bounded by $O(nu)(CR^2u)^{k-1}=o(1)$, since $r\log q=o(q)$. With probability $1-o(1)$ every site's far absolute transfer sum is at most $F_*=C(uq+q/R^2)$: in each dyadic annulus beyond $R$ the number of weak edges is at most $C(u d^2+q)$ at inner radius $d$, by a binomial upper tail and union bound. Sum using the $C/d^2$ transfer kernel. The block-inverse argument above bounds the normalized missing drops by $Ck^2$, the external field error at a group by $\eta=Ck^2 F_*$, and every live current by $Ck$ in normalized units. Here $rk\eta=o(1)$. More explicitly each group solves its isolated missing-drop system forced by the pristine field plus the off-block sum. Multiplying that sum by the isolated inverse costs at most $Ck^2$, so $Ck^2F_*<1/2$ closes the sup-norm bound. At a live edge near a group the response to the forcing on its deleted edges costs at most $k$ by the unit-dipole cap. Choose $A$ large enough. Induction now keeps burns weak through $Lp$. Conductance stays positive since the weak count is $O(nu)$ with high probability and normalized energy loss is at most $Cnu k^2=o(n)$.
+
+The important estimate concerns a window which actually succeeds. Let $G$ be its weak group. During the burns in $G$, compare each pre-burn current with that for the same ordered prefix of deletions in $G$ alone, holding the rest pristine. The external error is at most $\eta$ at each group site, and the unit-dipole cap bounds the error propagated from its already removed sites by $k\eta$. Even when external deletions intervene in time, the isolated prefix currents belong to a single nested deletion sequence. Therefore every successful window $W$ satisfies
+\[
+ \sum_{e\in W}(t_e/p)^2\le 2D(G')+2r(1+k)^2\eta^2\le C r^2 ,
+\]
+where $G'$ is the prefix set of group deletions through the last required burn. The same ball inclusion holds for isolated successes at $p(1\pm O(\eta))$. Each is a deterministic necessary condition on $t_W$ alone. Consequently the probability of any successful window, physical or isolated, having an additional weak site within $4R$ of the window is at most
+\[
+ o(1)+ C n(C\sqrt r\,p)^r(R+r)^2u
+ \le o(1)+C_1^r (R+r)^2u=o(1).
+\]
+Indeed its logarithmic exponent is bounded by $r\log C_1-2q/r+O(\log q)$, negative with magnitude at least $q/r$ for small enough $c_*$. The factorization here uses independence of the additional site's threshold from the ball condition, with no conditioning on a realized trajectory.
+
+For the remaining isolated windows, same-row monotonicity sandwiches physical success between isolated success at cutoffs $p(1\pm\eta)$ (increasing the constant in $\eta$ if needed). Indeed the external forcing on each window site is between $1-\eta$ and $1+\eta$ at every prefix. The same-row transfer matrix and its resolvent are entrywise nonnegative, so these factors bound each live current relative to its isolated value. Monotonicity under additional row deletions then compares the two closures independent of the order of eligible burns. Homogeneity gives a total intensity discrepancy $o(1)$ since $r\eta=o(1)$. The earlier bulk-row resolvent comparison still gives $K_h/K_*=1+o(1)$ beyond $\sqrt L$ of either bus. The boundary expectation is at most $O(L^{-1/2})C_2^r=o(1)$ by Lemma~\ref{lem:slit-volume}. Thus one may discard those rows and use bulk placements of individual probability $(1+o(1))\lambda/n$ uniformly.
+
+For clarity, the uniform void law in this wider range uses a successful anchor, rather than counting all weak windows. In a fixed factorial moment, an overlapping cluster of $d\ge2$ labeled placements has $O_d(r^{d-1})$ possible relative positions once its anchor is fixed. A second distinct placement requires at least one independent weak threshold outside the anchor's variables. Its joint success with the anchor has probability at most $u\Pr(\text{anchor succeeds})$. This holds also for two copies of the same incomplete placement in the two-completion calculation, since it has a fresh unread threshold. Distinct overlap clusters factor if the overlap relation is defined on physical positions irrespective of replica. The total anchor probabilities are bounded, and $r^{d-1}u=o(1)$ for every fixed $d$. The product-of-means terms lost from disjoint tuples likewise vanish by the bulk $O(1/n)$ per-placement bound. Finite Bonferroni truncation gives the uniform void laws for one and two completions. This proves the same physical-to-isolated coupling, median calibration $nK_*(\med(T_r)/L)^r\to\log2$, and hard-cap frontiers as before. The volume estimates give the voltage formula.
+
+It remains to prove optimality for expected cost. Let $G_0$ be the bulk isolated OR at the true median, with $\Pr(G_0=1)=1/2+o(1)$ and $o(1)$ physical coupling error. For each threshold $e$, a resampling flip requires a successful window $W\ni e$ in one of the two inputs and no success in any window disjoint from $W$. Those latter tests use independent variables from $W$, agree in both inputs, and have void probability $1/2+o(1)$ uniformly: only $O(r)$ placements were excluded. Each bulk window succeeds with probability $(\log2+o(1))/n$, and each edge lies in at most $r$ windows. Counting both flip directions bounds every resampling influence by $(\log2+o(1))r/n$. The hybrid-copy inequality of Theorem~\ref{thm:transfer} applies to this nearly balanced OR with baseline $1/2+o(1)$ (the final independent hybrid can be predicted at most at its majority probability). It gives the stated expected adaptive lower bound even for input-dependent stopping times.
+
+For attainment process a fraction $x$ of the bulk rows in order. In each row survey columns spaced by $r$ around the circle with last gap at most $r$, and follow up a weak reading in both directions to evaluate all local windows containing it. Stop on the first successful window. After a fraction $y$ of rows the chance of continuing is $2^{-y}+o(1)$ uniformly, by the void law. A partial last row changes the mean by $O(L/r+1)$ survey probes. The unconditional expected follow-up count is $O(nu)=o(n/r)$. Caching duplicate reads can only reduce cost. Integrating the survey probes gives at most $(n/r)\int_0^x 2^{-y}\,dy+o(n/r)$. The accuracy is $3/2-2^{-x}+o(1)$. Choose $x$ just larger than $-\log_2(3/2-a)$, then take the slack to zero. For random nonadaptive budgets the fixed-mask upper frontier $3/2-2^{-\min(x,1)}$ is concave in $x$; averaging over the preselected mask and applying Jensen proves the lower bound on the mean. Deterministic complete-row surveys attain it.
+\end{proof}
+
+\paragraph{Refined control of a group's missing drops.}
+The energy estimate improves the far-field error even when groups have order $\log L$ sites. For a grounded subset $F$ of a weak group with $|F|\le k$, put $M_F=(I-P_{FF})^{-1}$ and $w=j^0_F$. The isolated loss is $w^T M_F w=D(F)$: either use the missing-drop energy identity above at field one, or project the normalized pristine current. The diagonal entries of $M_F$ are at most $Ck$ by the detour and Woodbury proof (the diagonal correction is an effective resistance). Cauchy--Schwarz in the $M_F$ inner product gives
+\[
+ |(M_Fw)_f|\le \sqrt{(M_F)_{ff} D(F)}\le C k^{3/2}.
+\]
+In the full damaged state let $Z$ be the largest normalized missing drop. For each group the additional forcing has sup norm at most $F_*Z$; the inverse has row norm at most $Ck^2$. If $Ck^2F_*<1/2$, then $Z\le Ck^{3/2}+Ck^2 F_* Z$, hence $Z\le C' k^{3/2}$. We can now take $\eta=C'k^{3/2}F_*$ in the comparison with any isolated group prefix. In particular, when $k\eta^2=O(1)$, every connected set $W$ of $r\le k$ fuses actually burned through $Lp$ obeys
+\[
+ \sum_{e\in W}(t_e/p)^2\le 2D(G')+2r(1+k)^2\eta^2\le C k^2.
+\]
+Here connectivity is dual connectivity, so $W$ belongs to one weak group. This estimate permits arbitrary burn order and geometry inside it.
+
+\begin{theorem}[Voltage up to the early extreme-length scale]\label{thm:voltage-range}
+Fix $0<s_0<4/7$. Uniformly for $2\le r\le s_0\log L/\log\log L$,
+\[
+ \med(T_r)\asymp_{s_0} L^{1-2/r}/\sqrt r .
+\]
+For growing $r$ the same two-sided comparison holds with probability tending to one, with constants depending only on $s_0$.
+\end{theorem}
+\begin{proof}
+For $r\le c_*\sqrt q$ the preceding theorem proves the median estimate. If $r\to\infty$ there, the void law for every fixed $\lambda$ and the two-sided volume estimate give the high-probability comparison: constants strictly outside the volume bounds eventually bracket $p_\lambda$ for arbitrarily small or large fixed $\lambda$. For larger $r$, write $p=d e^{-2q/r}/\sqrt r$, with $d>0$ fixed. Choose $\xi>0$ with $(7/2+\xi)s_0<2$, let $R=\lceil q^{(3+\xi)/2}\rceil$, $k=\lceil D r\rceil$, $u=A k p$. Then $\log(CR^2u)\le-\delta q/r$ for some $\delta>0$ and $F_*=O(q^{-2-\xi})$. Choose $D>3/\delta$, then $A$ sufficiently large for the live-current induction. Fixed multipliers change the displayed logarithmic inequality only by $O(1)$ (take $\delta$ strictly inside the available gap). The group count bound is $o(1)$, $k^2 F_*=o(1)$, and the refined $\eta=O(k^{3/2}F_*)$ satisfies $k\eta^2=o(1)$. The previous sparse-environment induction applies, including positive conductance.
+
+A physical success requires a ball of radius $Ckp$ in the $r$ thresholds. The union bound over $n$ windows is at most $o(1)+n(Ckp/\sqrt r)^r\le o(1)+(C_{s_0}d)^r$. The constants in this ball estimate can be chosen independent of fixed $d$: the isolated energy constant is absolute and $k\eta^2=o(1)$ for each fixed $d$. Choose $d$ small. For the other direction pack at least $c n/R^2$ windows with disjoint $4R$ neighborhoods, using $R\gg r$. In each, impose $t_i<c p\sqrt i$ from left to right and no other weak site within $4R$. The box ensures isolated success at field $p/2$ and lies within the weak cutoff. The strength box has probability at least $(c' p\sqrt r)^r$. The independent clearance factor is $(1-u)^{O(R^2)}=1-o(1)$. These events are independent across packed neighborhoods. Their expected count exceeds $c(c'd)^r/R^2$ for large $L$, which diverges for large fixed $d$ because $r>c_*\sqrt q$. A clean seed succeeds physically on the high-probability global event by the same-row lower comparison. Thus the physical probability tends to one at the larger cutoff.
+\end{proof}
+
+\begin{theorem}[Sharp early extreme crack length]\label{thm:extreme-length}
+Let $q=\log L$ and apply voltage $v=dL/q^a$. For every fixed $a>4$, $d>0$, and also for $a=4$ with sufficiently small fixed $d>0$, the mesh still conducts with high probability. The longest straight burned run $J(v)$ and the largest dual-connected burned component $C_{\max}(v)$ both obey
+\[
+ \frac{J(v)\log q}{q},\quad \frac{C_{\max}(v)\log q}{q}
+ \quad\xrightarrow{\Prob}\quad \frac{2}{a-1/2}.
+\]
+In particular the common leading coefficient at $v=dL/q^4$ is $4/7$.
+\end{theorem}
+\begin{proof}
+Take $p=dq^{-a}$, $k=\lceil 10q\rceil$, $R=\lceil\sqrt{B_0 q^3}\rceil$ and $u=u_0/q^3$. First take $B_0$ large and then $u_0>0$ small so the group-size and shell bounds above hold and $Ck^2F_*<1/2$, where $F_*=O(uq+q/R^2)=O(q^{-2})$. This uses the rooted-set count $O(nu)(CR^2u)^{k-1}=o(1)$ and the dyadic binomial bound. Through the cutoff, a next burn has strength at most $Ckp<u$ for fixed $d$ when $a>4$, or for small $d$ when $a=4$. The induction therefore keeps the network conductive with all burns weak. The refined error is $\eta=O(q^{-1/2})$, so $k\eta^2=O(1)$.
+
+Set $r=\lfloor\theta q/\log q\rfloor$ for fixed $\theta>0$. Every component of size at least $r$ contains a connected $r$-edge subset. There are at most $n C^r$ placements (encode a traversal of length at most $2r$ in the bounded-degree line graph). On the global good event a successful placement requires a ball of radius $Ckp$ in its $r$ thresholds. Its unconditioned volume is at most $(Ckp/\sqrt r)^r$. Thus the upper probability is at most $o(1)$ plus
+\[
+ n(Ckp/\sqrt r)^r=\exp\{[2-(a-1/2)\theta+o(1)]q\},
+\]
+absorbing shape counts into $C$. This vanishes for $\theta>2/(a-1/2)$.
+
+For $\theta$ below the threshold, pack $c n/R^2$ mutually buffered straight windows as above. Each independent box success plus clearance has probability at least $(c p\sqrt r)^r(1-u)^{O(R^2)}$. The clearance factor is bounded below by a positive constant. The expected number is at least $\exp\{[2-(a-1/2)\theta+o(1)]q\}$ and diverges. With high probability at least one occurs; on the global good event its slit closes by $v$ because $\eta=o(1)$. Hence $J(v)\ge r$ with high probability. Since $J(v)\le C_{\max}(v)$, the limits follow.
+\end{proof}
