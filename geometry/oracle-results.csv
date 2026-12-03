@@ -1,0 +1,2 @@
+width,exteriors,calibration_n,median,median_low,median_high,matched,heldout,worst_band_heldout,score_max,upper
+64,1200,1960,12.098906642617202,12.013754261567799,12.191740050747386,0.1234375,0.1271875,0.13296875,1.5,0.1663958038400782
