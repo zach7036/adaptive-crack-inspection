@@ -6,13 +6,13 @@ How many fuse strengths must an inspector measure to predict when a crack will f
 
 ## Main result
 
-To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive budget is asymptotic to $\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $2\le r\le c_*\sqrt{\log L}$ for some absolute $c_*>0$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
+To predict with 90% accuracy whether the first straight crack of length $r$ appears below its population median voltage, the optimal adaptive hard cap is asymptotic to $\log_2(5/3)L^2/r$. When all measurement locations are chosen in advance, the optimal budget is asymptotic to $\log_2(5/3)L^2$. Here $L$ is the width and height of the cylinder, and $2\le r\le c_*\sqrt{\log L}$ for some absolute $c_*>0$. An adaptive inspector can follow up a weak reading by measuring neighboring fuses, saving a factor asymptotic to $r$.
 
-For the first *connected* crack $S_r$ of any fixed size $r\ge 2$, allowing turns and branches, the manuscript proves an exact Poisson limit law $\mathbb{P}(S_r>sL^{1-2/r})\to e^{-\kappa_{\mathrm{conn},r}s^r}$, an area-order cost $\Theta_r(L^2)$, and a strict anisotropy adaptivity gap of at least $2$ at high accuracy for every fixed $r\ge 2$ (driven by zero pristine horizontal current). For $r=2$, an exact Kirchhoff cancellation gives $\kappa_{\mathrm{conn},2}=(\tfrac{8}{\pi}-1)+4(1-\tfrac{2}{\pi})=3$ and closed-form $90\%$ budgets of $0.4863\,L^2$ (adaptive) versus $1.4571\,L^2$ (nonadaptive)—a $2.9964\times$ adaptivity gap exceeding $r=2$. Whether a vanishing fraction of adaptive measurements suffices to predict **global electrical failure** remains open between $\Omega(L)$ and $O(L^2)$ on the torus.
+For the first *connected* crack $S_r$ of any fixed size $r\ge 2$, allowing turns and branches, the manuscript proves an exact Poisson limit law $\mathbb{P}(S_r>sL^{1-2/r})\to e^{-\kappa_{\mathrm{conn},r}s^r}$, an area-order cost $\Theta_r(L^2)$, and a lower bound of $2-O_r(\varepsilon)$ on the fixed-to-adaptive budget ratio at accuracy $1-\varepsilon$ for each fixed $r$. For $r=2$, an exact Kirchhoff cancellation gives $\kappa_{\mathrm{conn},2}=(\tfrac{8}{\pi}-1)+4(1-\tfrac{2}{\pi})=3$ and closed-form $90\%$ budgets of $0.4863\,L^2$ (adaptive) versus $1.4571\,L^2$ (nonadaptive)—a $2.9964\times$ adaptivity gap exceeding $r=2$. Whether a vanishing fraction of adaptive measurements suffices to predict **global electrical failure** remains open between $\Omega(L)$ and $O(L^2)$ on the torus.
 
 ## How large are cracks before breakdown?
 
-At voltage $dL/(\ln L)^4$, for sufficiently small fixed $d>0$, the longest straight crack and the largest connected cluster of burned fuses both have size $(4/7+o_{\mathbb P}(1))\ln L/\ln\ln L$. The network still conducts at this voltage. The proof sharpens the previous interval from $1/2$ to $2/3$ to a single coefficient. It also gives the median voltage for straight cracks up to constant factors over a wider range of lengths. For the straight-crack inspection problem above, allowing early stopping reduces the optimal mean cost at 90% accuracy from a hard cap of $0.737L^2/r$ to $0.577L^2/r$, to leading order. [Results, assumptions and numerical checks](growing/README.md)
+At voltage $dL/(\ln L)^4$, for sufficiently small fixed $d>0$, the longest straight crack and the largest connected cluster of burned fuses both have size $(4/7+o_{\mathbb P}(1))\ln L/\ln\ln L$. The network still conducts with probability tending to one. The proof sharpens the previous interval from $1/2$ to $2/3$ to a single coefficient. For every fixed $0<s<4/7$ and $2\le r\le s\ln L/\ln\ln L$, the median straight-crack voltage is within constant factors of $L^{1-2/r}/\sqrt r$. In the inspection range above, the optimal adaptive cost at 90% accuracy is $0.737L^2/r$ under a hard cap and $0.577L^2/r$ in expectation when early stopping is allowed, to leading order. [Results, assumptions and numerical checks](growing/README.md)
 
 ## When the optimal survey changes
 
@@ -20,7 +20,7 @@ For the first connected pair, the optimal fixed reading pattern changes at a low
 
 ## Larger meshes and global failure
 
-The [follow-up study](propagation/FINDINGS.md) tests the 16-fuse criterion through width 128 and derives an inspection lower bound from pairs of specimens that differ only in hidden weak regions. Read the [PDF addendum](propagation/Global_Failure_Addendum.pdf) or explore the [specimen-level data and reproduction instructions](propagation/README.md).
+Whether the breakdown field $V_L/L$ vanishes and whether adaptive inspection can predict global breakdown with $o(L^2)$ readings remain open. The [follow-up study](propagation/FINDINGS.md) tests the 16-fuse criterion through width 128 and derives an inspection lower bound from pairs of specimens that differ only in hidden weak regions. Read the [PDF addendum](propagation/Global_Failure_Addendum.pdf) or explore the [specimen-level data and reproduction instructions](propagation/README.md).
 
 ## Geometry of the final separating crack
 
@@ -30,14 +30,15 @@ A separate 1,200-exterior test at width 64 puts a one-sided 95% upper confidence
 
 ## Symmetry bounds, sharpness, and noise sensitivity for global failure
 
-General finite-group symmetry lower bounds apply directly to the global breakdown median bit $Y=\mathbf{1}_{V_L<\mathrm{med}(V_L)}$ with no unproved physical assumptions, and an explicit random functional graph construction proves that for free actions both the nonadaptive $\Omega(|G|)$ and adaptive $\Omega(\sqrt{|G|})$ bounds are tight up to constants for general invariant balanced functions ([proofs](symmetry/symmetry-bounds.md)):
+General finite-group symmetry lower bounds apply directly to the global breakdown median bit $Y=\mathbf{1}_{V_L<\mathrm{med}(V_L)}$ with no unproved physical assumptions, and a random functional graph on a group acting regularly on itself shows that both the nonadaptive $\Omega(|G|)$ and adaptive $\Omega(\sqrt{|G|})$ bounds are tight up to constants for general invariant balanced functions ([proofs](symmetry/symmetry-bounds.md)):
 
 - **Bi-periodic $L\times L$ torus:** nonadaptive 90%-accurate global-failure prediction requires area-order $\bar m_{90,\mathrm{fixed}}^{\mathrm{torus}}(L)\ge 0.64\,L^2$ readings (completely settling the nonadaptive toroidal scaling), and arbitrary adaptive policies require $\bar m_{90}^{\mathrm{torus}}(L)\ge0.8L$. On the torus, the cut-protection turn bound also sharpens to more than $n/160$ turns and $L/320$ horizontal primal fuses.
 - **Aligned square cylinder:** $\bar m_{90,\mathrm{fixed}}(L)\ge 0.64\,L$ nonadaptively ($\ge 1.28\,L$ avoiding the central symmetry row), $\bar m_{90}(L)\ge0.8\sqrt L$ adaptively (and $\Omega(L)$ for row-balanced adaptive policies).
-- **Single-fuse influence and noise sensitivity (39,800 trajectories at widths 16–32):** estimated toroidal mean ANOVA degree rose from 16.6 to 26.4 across the three widths. Its asymptotic growth rate remains open. On the cylinder, even observing **95% of all fuses uniformly at random** is simultaneously 95%-certified below 90% Bayes-optimal accuracy at all three widths (ceilings 88.4%, 85.4%, 87.1%). [Experimental findings](symmetry/FINDINGS.md) · [Data and reproduction instructions](symmetry/README.md)
+- **Single-fuse influence and noise sensitivity (39,800 trajectories at widths 16–32):** estimated toroidal mean ANOVA degree rose from 16.6 to 26.4 across the three widths. Its asymptotic growth rate remains open. On the cylinder, when each fuse is observed independently with probability 0.95, the simultaneous 95% upper limits on Bayes accuracy fall below 90% at all three widths (ceilings 88.4%, 85.4%, 87.1%). [Experimental findings](symmetry/FINDINGS.md) · [Data and reproduction instructions](symmetry/README.md)
 
 ## Reproduce the results
 
+- [Growing straight cracks and early stopping](growing/README.md) includes the energy and flow checks, the archived-cohort stopping survey, and its measured accuracy and costs.
 - [Symmetry, influence, and toroidal breakdown](symmetry/README.md) includes the exact toroidal solver, rational-arithmetic and combinatorial verification checks, 39,800 trajectories, finite-sample confidence bounds, and vector figure.
 
 - [Connected cracks and global failure](signals/README.md) includes source, specimen-level simulation data, confidence intervals, and direct-solver checks. The study covers 3,910 exploratory specimens and a separate 1,200-specimen confirmation sample.

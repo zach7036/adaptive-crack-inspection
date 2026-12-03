@@ -1,6 +1,8 @@
-# First-crack inspection frontier
+# Straight-crack inspection study archive
 
-The report includes the uniform growing-window approximation, the exact adaptive and nonadaptive accuracy frontiers, and a finite-width comparison to the final failure voltage. The prior electrical estimates and fixed-length note are provided as PDFs in the archive.
+The [current manuscript](../paper/Adaptive_Crack_Inspection.pdf) extends the exact inspection frontiers to $2\le r\le c_*\sqrt{\ln L}$, determines the optimal cost under early stopping, and gives the sharp $4/7$ early crack-size coefficient on the cylinder. [Current results, assumptions and checks](../growing/README.md)
+
+This directory preserves the [original proof in its narrower range](Optimal_Crack_Inspection.tex), the earlier notes [First Straight Cracks](First_Straight_Cracks.pdf) and [Fuse Voltage and Late Burns](Fuse_Voltage_and_Late_Burns.pdf), and the specimens used for the original and subsequent surveys.
 
 From the source directory, on Linux with a C compiler, Python 3, NumPy and SciPy, reproduce the finite checks as follows.
 ```sh

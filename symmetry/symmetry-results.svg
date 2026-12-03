@@ -32,7 +32,7 @@
 <text class="tick" x="309.5" y="348" text-anchor="middle">90%</text>
 <line class="axis" x1="404.5" y1="328" x2="404.5" y2="333"/>
 <text class="tick" x="404.5" y="348" text-anchor="middle">95%</text>
-<text class="axis-label" x="262.0" y="376" text-anchor="middle">Randomly inspected fuse share (nonadaptive)</text>
+<text class="axis-label" x="262.0" y="376" text-anchor="middle">Independent per-fuse retention probability</text>
 <text class="axis-label" x="20" y="188.0" text-anchor="middle" transform="rotate(-90,20,188.0)">Bayes upper bound (estimate + 95% limit)</text>
 <line x1="104.5" y1="264.6" x2="104.5" y2="216.5" stroke="#14796f" stroke-width="1.8"/>
 <line x1="100.5" y1="216.5" x2="108.5" y2="216.5" stroke="#14796f" stroke-width="1.8"/>

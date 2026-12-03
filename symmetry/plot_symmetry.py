@@ -55,7 +55,7 @@ def render_svg(c_noise, t_inf, c_inf, out_path):
         xx = xA(idx)
         parts.append(f'<line class="axis" x1="{xx:.1f}" y1="{ax0["y0"]+ax0["h"]}" x2="{xx:.1f}" y2="{ax0["y0"]+ax0["h"]+5}"/>')
         parts.append(f'<text class="tick" x="{xx:.1f}" y="{ax0["y0"]+ax0["h"]+20}" text-anchor="middle">{lab}</text>')
-    parts.append(f'<text class="axis-label" x="{ax0["x0"]+ax0["w"]/2:.1f}" y="376" text-anchor="middle">Randomly inspected fuse share (nonadaptive)</text>')
+    parts.append(f'<text class="axis-label" x="{ax0["x0"]+ax0["w"]/2:.1f}" y="376" text-anchor="middle">Independent per-fuse retention probability</text>')
     parts.append(f'<text class="axis-label" x="20" y="{ax0["y0"]+ax0["h"]/2:.1f}" text-anchor="middle" transform="rotate(-90,20,{ax0["y0"]+ax0["h"]/2:.1f})">Bayes upper bound (estimate + 95% limit)</text>')
 
     stylesA = ((16, -15, "#14796f", "circle"), (24, 0, "#b64f25", "square"), (32, 15, "#734d97", "tri"))
@@ -172,7 +172,7 @@ def plot():
         ax.errorbar(x + dx, point, yerr=[np.zeros_like(point), np.maximum(0.0, ceil - point)],
                     fmt=marker, color=color, capsize=3.2, lw=1.5, ms=5.5, label=f"Width {L}")
     ax.set(xticks=x, xticklabels=["50%", "80%", "90%", "95%"], ylim=(0.50, 0.96),
-           xlabel="Randomly inspected fuse share (nonadaptive)",
+           xlabel="Independent per-fuse retention probability",
            ylabel="Bayes upper bound (estimate + 95% limit)",
            title="Noise sensitivity of global failure (cylinder)")
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))

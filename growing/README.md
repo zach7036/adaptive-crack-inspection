@@ -6,7 +6,7 @@ $$
 \left(\frac47+o_{\mathbb P}(1)\right)\frac{\ln L}{\ln\ln L}.
 $$
 
-The manuscript previously bounded the coefficient between $1/2$ and $2/3$. The new argument matches the two sides. The largest component can contain turns and branches. Equality of leading sizes refers to the two maxima across the specimen. The network still conducts at this loading level, and the question of how many readings predict its eventual failure voltage remains open. [Full proof in Section 3.3 of the manuscript](../paper/Adaptive_Crack_Inspection.pdf) · [LaTeX source](frontier.tex)
+The manuscript previously bounded the coefficient between $1/2$ and $2/3$. The new argument matches the two sides. The largest component can contain turns and branches. Equality of leading sizes refers to the two maxima across the specimen. The network still conducts with probability tending to one at this loading level, and the question of how many readings predict its eventual failure voltage remains open. [Full proof in Section 3.3 of the manuscript](../paper/Adaptive_Crack_Inspection.pdf) · [LaTeX source](frontier.tex)
 
 ## Three ranges with different conclusions
 

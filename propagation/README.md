@@ -1,6 +1,6 @@
 # Larger-width and paired-intervention study
 
-Read [the findings and proof](FINDINGS.md). The design file specifies widths, sample counts, seeds and outcomes. Raw CSV files contain one row per independent specimen or independent intervention family. No original threshold values from physical specimens are used.
+This study tests whether early initiation predicts global failure. The [current manuscript](../paper/Adaptive_Crack_Inspection.pdf) establishes the size of early cracks. Their connection to the specimen’s eventual breakdown remains open. [Larger-width findings and intervention proof](FINDINGS.md). The design file specifies widths, sample counts, seeds and outcomes. Raw CSV files contain one row per independent specimen or independent intervention family. No original threshold values from physical specimens are used.
 
 ## Reproduce the statistics from the included records
 

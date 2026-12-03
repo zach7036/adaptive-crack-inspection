@@ -1,5 +1,7 @@
 # Protected paths and four-fuse interventions
 
+This study concerns the final separating crack. For sizes earlier in loading, see the [early crack-size theorem and checks](../growing/README.md) in the [current manuscript](../paper/Adaptive_Crack_Inspection.pdf).
+
 - [Protected fuses and transverse excursions (proof)](protected-paths.md) · [Printable PDF](Protected_Fuses.pdf)
 - [Four-fuse experiments and conditional bounds](FINDINGS.md) · [Geometry study design](design.md) · [Independent confirmation design](oracle-design.md)
 - [Geometry data, width 32](geometry-32.csv) · [Geometry data, width 64](geometry-64.csv) · [Every-row oracle data, width 64](oracle-64.csv)

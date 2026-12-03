@@ -14,11 +14,11 @@ On the bi-periodic torus, every fuse lies in one of two translation orbits (vert
 
 Three structural findings stand out:
 
-1. **Torus and cylinder share the same bulk failure scale.** Toroidal medians ($4.741, 6.076, 7.233$) match cylindrical medians ($4.671, 6.063, 7.257$) within 1.5% at $L=16$, 0.2% at $L=24$, and 0.3% at $L=32$.
-2. **Total influence and Efron–Stein Fourier degree grow roughly linearly with $L$.** On the torus, $\mathbb E[\deg(V_L)]=\tfrac12\sum_e\mathbb E[(V_L-V_L^{\oplus e})^2]/\mathrm{Var}(V_L)$ increases smoothly as $16.6 \to 21.4 \to 26.4$, and total binary influence $I(Y)=\sum_e\mathrm{Inf}_e(Y)$ rises from $14.7$ to $33.3$ (and from $14.4$ to $22.9$ on the cylinder). This matches the physical expectation that the number of pivotal fuses scales with the length of the macroscopic separating crack ($\ge (1+1/320)L$ on the torus).
+1. **Torus and cylinder medians are close at the three measured widths.** Toroidal medians ($4.741, 6.076, 7.233$) match cylindrical medians ($4.671, 6.063, 7.257$) within 1.5% at $L=16$, 0.2% at $L=24$, and 0.3% at $L=32$.
+2. **Measured total influence and mean Fourier degree rise across these widths.** On the torus, $\mathbb E[\deg(V_L)]=\tfrac12\sum_e\mathbb E[(V_L-V_L^{\oplus e})^2]/\mathrm{Var}(V_L)$ increases smoothly as $16.6 \to 21.4 \to 26.4$, and total binary influence $I(Y)=\sum_e\mathrm{Inf}_e(Y)$ rises from $14.7$ to $33.3$ (and from $14.4$ to $22.9$ on the cylinder).
 3. **The torus symmetry bound is unconditional at every width.** It gives an expected-cost lower bound of $0.8L$. Integer ceilings in the table apply to worst-case hard caps. The three measured sizes leave the influence exponent unresolved. Complete results: [torus-influence-results.csv](torus-influence-results.csv) · [torus-noise-results.csv](torus-noise-results.csv).
 
-## Extreme noise sensitivity of global failure on the cylinder
+## Global-failure noise sensitivity at measured cylinder widths
 
 On the aligned cylinder, independent panels of 1,200, 600, and 400 specimens at widths 16, 24, and 32 measure the label disagreement $d_\rho=\Pr(Y(X)\ne Y(X^{(\rho)}))$ when each fuse is kept independently with probability $\rho\in\{0.50,0.80,0.90,0.95\}$ and resampled otherwise. Conditional on the kept set $S$ and readings $X_S$, $X$ and $X^{(\rho)}$ are conditionally independent copies, so $d_\rho=2\mathbb E[p_S(1-p_S)]$ and the Bayes-optimal accuracy of *any* classifier given those random nonadaptive readings satisfies
 $$
@@ -26,7 +26,7 @@ $$
 $$
 The table reports simultaneous 95% intervals over all 12 width-by-density endpoints (0.025 median-band error across three widths plus 0.025 across 24 Clopper–Pearson tails), using the independent calibration cohorts of 7,600 ($L=16$), 1,000 ($L=24$), and 7,300 ($L=32$) specimens.
 
-| Width | Kept share $\rho$ | Disagreement $d_\rho$ (95% sim.) | Certified 95% Bayes accuracy ceiling | Voltage $\mathrm{corr}(V_0,V_\rho)$ |
+| Width | Retention probability $\rho$ | Disagreement $d_\rho$ (95% sim.) | Certified 95% Bayes accuracy ceiling | Voltage $\mathrm{corr}(V_0,V_\rho)$ |
 |---:|---:|---:|---:|---:|
 | 16 | 50% | 47.83% (43.29–53.06%) | $\le 68.31\%$ | 0.081 |
 | 16 | 80% | 40.92% (36.08–45.87%) | $\le 76.38\%$ | 0.242 |
@@ -41,7 +41,7 @@ The table reports simultaneous 95% intervals over all 12 width-by-density endpoi
 | 32 | 90% | 36.75% (29.48–45.75%) | $\le 82.03\%$ | 0.430 |
 | 32 | 95% | 31.00% (22.52–38.78%) | $\le 87.07\%$ | 0.551 |
 
-Even observing **95% of all fuses uniformly at random** is simultaneously certified below the 90% accuracy target at all three widths (ceilings 88.4%, 85.4%, and 87.1%), and observing 50% of all fuses leaves essentially zero correlation ($\mathrm{corr}=0.066$–$0.143$, disagreement 47.8%–50.3%). Toroidal noise sensitivity tracks the same curve (at $L=32$, $\rho=0.95$ gives $d=30.0\%$, $\mathrm{corr}=0.516$; $\rho=0.80$ gives $d=46.0\%$, $\mathrm{corr}=0.123$).
+When each fuse is retained independently with probability 0.95, simultaneous 95% upper limits on Bayes accuracy fall below the 90% target at all three widths (ceilings 88.4%, 85.4%, and 87.1%), and independent retention with probability 0.50 leaves essentially zero correlation ($\mathrm{corr}=0.066$–$0.143$, disagreement 47.8%–50.3%). Toroidal noise sensitivity tracks the same curve (at $L=32$, $\rho=0.95$ gives $d=30.0\%$, $\mathrm{corr}=0.516$; $\rho=0.80$ gives $d=46.0\%$, $\mathrm{corr}=0.123$).
 
 ![Noise sensitivity and influence growth](symmetry-results.svg)
 

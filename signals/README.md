@@ -1,6 +1,6 @@
 # Adaptive threshold inspection at crack initiation
 
-The manuscript and its TeX source are in ../paper/. This directory contains the scripts and raw data for the connected-cluster study. The earlier straight-crack study is in ../straight-cracks/. The mathematical proofs use no measured numerical constants.
+This directory contains the scripts and raw data for the connected-cluster study. The [current manuscript](../paper/Adaptive_Crack_Inspection.pdf) and [source](../paper/Adaptive_Crack_Inspection.tex) cover fixed-size connected initiation. The [early crack-size theorem](../growing/README.md) treats the largest connected cluster while the cylinder still conducts.
 
 ## Reproduce the tables
 
